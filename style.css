@@ -202,16 +202,13 @@ body.theme-dark .site-header {
 }
 
 .logo-mark {
-    width: 32px;
-    height: 32px;
-    display: grid;
-    place-items: center;
+    width: 34px;
+    height: 34px;
     border-radius: var(--radius-sm);
-    background-color: var(--accent);
-    color: var(--on-accent);
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 500;
+    object-fit: cover;
+    object-position: center 15%;
+    border: 1px solid var(--hairline-strong);
+    flex-shrink: 0;
 }
 
 .nav-links {
