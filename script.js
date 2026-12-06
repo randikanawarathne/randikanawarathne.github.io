@@ -73,9 +73,23 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     if (mobileToggle && navLinksWrap) {
-        mobileToggle.addEventListener('click', () => {
+        mobileToggle.addEventListener('click', event => {
+            event.stopPropagation();
             const isOpen = navLinksWrap.classList.toggle('open');
             mobileToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        document.addEventListener('click', event => {
+            if (navLinksWrap.classList.contains('open') && navBar && !navBar.contains(event.target)) {
+                closeMobileMenu();
+            }
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && navLinksWrap.classList.contains('open')) {
+                closeMobileMenu();
+                mobileToggle.focus();
+            }
         });
     }
 
@@ -100,10 +114,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const revealObserver = new IntersectionObserver(
         entries => {
+            let visibleIndex = 0;
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
+                    const delay = Math.min(visibleIndex * 45, 180);
+                    entry.target.style.transitionDelay = `${delay}ms`;
                     entry.target.classList.add('active');
                     revealObserver.unobserve(entry.target);
+                    visibleIndex += 1;
                 }
             });
         },

@@ -265,6 +265,7 @@ body.theme-dark .site-header {
     border: 1px solid var(--hairline);
     border-radius: var(--radius-md);
     cursor: pointer;
+    flex-shrink: 0;
 }
 
 .mobile-toggle span {
@@ -273,6 +274,19 @@ body.theme-dark .site-header {
     height: 1.5px;
     margin: 4px auto;
     background-color: var(--text);
+    transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+
+.mobile-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(5.5px) rotate(45deg);
+}
+
+.mobile-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-5.5px) rotate(-45deg);
 }
 
 /* 1. Hero */
@@ -1200,11 +1214,23 @@ textarea:focus-visible {
 
 .modal-dialog {
     width: min(760px, 100%);
-    max-height: 88vh;
+    max-height: 88dvh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
     box-shadow: var(--shadow-md);
+    animation: modalIn 0.2s var(--ease);
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .modal-header {
@@ -1225,8 +1251,8 @@ textarea:focus-visible {
 }
 
 .modal-close {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     border-radius: var(--radius-md);
     border: 1px solid var(--hairline);
     background-color: var(--surface-raised);
@@ -1238,6 +1264,7 @@ textarea:focus-visible {
 .modal-body {
     padding: 28px;
     overflow-y: auto;
+    overscroll-behavior: contain;
     display: grid;
     gap: 20px;
 }
@@ -1256,6 +1283,19 @@ textarea:focus-visible {
 
 /* Responsive */
 @media (max-width: 1024px) {
+    .nav-shell {
+        gap: 10px;
+    }
+
+    .main-nav {
+        order: 3;
+    }
+
+    .theme-toggle {
+        order: 2;
+        margin-left: auto;
+    }
+
     .mobile-toggle {
         display: inline-block;
     }
@@ -1263,11 +1303,14 @@ textarea:focus-visible {
     .nav-links {
         position: absolute;
         top: calc(100% + 8px);
-        left: 24px;
-        right: 24px;
+        left: 16px;
+        right: 16px;
         display: none;
         flex-direction: column;
+        gap: 4px;
         padding: 12px;
+        max-height: calc(100dvh - 84px);
+        overflow-y: auto;
         background-color: var(--surface);
         border: 1px solid var(--hairline);
         border-radius: var(--radius-lg);
@@ -1276,6 +1319,14 @@ textarea:focus-visible {
 
     .nav-links.open {
         display: flex;
+    }
+
+    .nav-links a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 10px 14px;
+        font-size: 15px;
     }
 
     .hero-grid,
@@ -1307,16 +1358,80 @@ textarea:focus-visible {
 }
 
 @media (max-width: 640px) {
+    .container {
+        width: min(1160px, calc(100% - 32px));
+    }
+
+    .logo-text {
+        font-size: 14px;
+    }
+
+    .theme-toggle span {
+        display: none;
+    }
+
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        justify-content: center;
+    }
+
     .section {
-        padding: 64px 0;
+        padding: 60px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 32px;
     }
 
     .hero {
-        padding-top: 104px;
+        padding-top: 96px;
+        padding-bottom: 60px;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(34px, 9.5vw, 44px);
+    }
+
+    .hero-description {
+        font-size: 16px;
     }
 
     .hero-actions {
         flex-direction: column;
+    }
+
+    .portrait-wrap {
+        aspect-ratio: 4 / 3.5;
+    }
+
+    .about-narrative,
+    .experience-card,
+    .featured-case,
+    .project-card,
+    .workflow-steps,
+    .ai-tools-panel,
+    .contact-form {
+        padding: 20px;
+    }
+
+    .filter-group {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+    }
+
+    .filter-group::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter-btn {
+        flex-shrink: 0;
+        height: 40px;
     }
 
     .btn,
@@ -1324,8 +1439,65 @@ textarea:focus-visible {
         width: 100%;
     }
 
+    .search-shell {
+        height: 44px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 16px;
+        padding: 12px 14px;
+    }
+
+    .contact-card strong {
+        word-break: break-word;
+    }
+
+    .modal-backdrop {
+        padding: 0;
+        align-items: end;
+    }
+
+    .modal-dialog {
+        width: 100%;
+        max-height: 90dvh;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .modal-header,
+    .modal-body {
+        padding: 20px;
+    }
+
+    .modal-header h2 {
+        font-size: 22px;
+    }
+
+    .back-to-top {
+        right: 16px;
+        bottom: max(16px, env(safe-area-inset-bottom));
+        width: 44px;
+        height: 44px;
+    }
+
     .footer-shell {
         flex-direction: column;
         text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    .modal-dialog,
+    .btn,
+    .toast {
+        transition: none !important;
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
     }
 }
