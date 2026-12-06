@@ -222,10 +222,11 @@ body.theme-dark .site-header {
 
 .nav-links a {
     color: var(--text-secondary);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
-    padding: 6px 12px;
+    padding: 6px 10px;
     border-radius: var(--radius-sm);
+    white-space: nowrap;
     transition: color 0.16s var(--ease), background-color 0.16s var(--ease);
 }
 
@@ -347,6 +348,17 @@ body.theme-dark .site-header {
 
 .btn-secondary:hover {
     border-color: var(--hairline-strong);
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border-color: transparent;
+    padding: 0 12px;
+}
+
+.btn-ghost:hover {
+    color: var(--text);
 }
 
 .hero-pillars {
@@ -488,6 +500,10 @@ body.theme-dark .site-header {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
+}
+
+.experience-grid.three-col {
+    grid-template-columns: repeat(3, 1fr);
 }
 
 .experience-card {
@@ -1039,22 +1055,207 @@ textarea:focus-visible {
     outline-offset: 2px;
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
-    .hero-grid,
-    .about-layout,
-    .contact-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-
-    .focus-grid,
-    .toolkit-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+/* Featured Case Study Spotlight */
+.featured-case {
+    padding: 32px;
+    margin-bottom: 32px;
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 32px;
+    align-items: center;
+    border-left: 3px solid var(--accent);
 }
 
-@media (max-width: 820px) {
+.featured-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.featured-case h3 {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.5vw, 30px);
+    font-weight: 400;
+    line-height: 1.18;
+    margin-bottom: 12px;
+}
+
+.featured-case p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.module-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.module-pills span {
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-raised);
+    border: 1px solid var(--hairline);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-family: var(--font-mono);
+}
+
+.featured-case-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* AI-Assisted Development Workflow */
+.workflow-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.workflow-steps,
+.ai-tools-panel {
+    padding: 28px;
+}
+
+.workflow-steps h3,
+.ai-tools-panel h3 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 16px;
+}
+
+.panel-sub {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.numbered-workflow {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+}
+
+.numbered-workflow li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.numbered-workflow li > span {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+}
+
+.numbered-workflow strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.workflow-note {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+}
+
+.workflow-note strong {
+    display: block;
+    font-size: 13px;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    margin-bottom: 6px;
+}
+
+.workflow-note p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* Case Study Modal */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    background-color: rgba(22, 21, 19, 0.65);
+    backdrop-filter: blur(4px);
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.modal-backdrop.hidden {
+    display: none;
+}
+
+.modal-dialog {
+    width: min(760px, 100%);
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.modal-header {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.modal-header h2 {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-top: 8px;
+}
+
+.modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hairline);
+    background-color: var(--surface-raised);
+    color: var(--text);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.modal-body {
+    padding: 28px;
+    overflow-y: auto;
+    display: grid;
+    gap: 20px;
+}
+
+.case-section h4 {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 6px;
+}
+
+.case-section p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
     .mobile-toggle {
         display: inline-block;
     }
@@ -1077,7 +1278,25 @@ textarea:focus-visible {
         display: flex;
     }
 
+    .hero-grid,
+    .about-layout,
+    .contact-grid,
+    .featured-case,
+    .workflow-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .experience-grid.three-col,
+    .focus-grid,
+    .toolkit-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 820px) {
     .experience-grid,
+    .experience-grid.three-col,
     .projects-grid,
     .leadership-grid,
     .identity-grid,

@@ -16,6 +16,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const contactForm = document.getElementById('contact-form');
     const copyEmailButton = document.getElementById('copy-email');
 
+    const modal = document.getElementById('case-study-modal');
+    const modalBadge = document.getElementById('modal-badge');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const modalClose = document.getElementById('modal-close');
+
     let allProjects = [];
     let activeFilter = 'all';
     let searchTerm = '';
@@ -101,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         },
-        { threshold: 0.12 }
+        { threshold: 0.1 }
     );
 
     document.querySelectorAll('.reveal').forEach(element => {
@@ -144,27 +150,74 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    const formatCategoryName = category => {
-        switch (category) {
-            case 'erp': return 'ERP & Business';
-            case 'systems': return 'Workflow Systems';
-            case 'web': return 'Web Platforms';
-            default: return category.charAt(0).toUpperCase() + category.slice(1);
+    const openCaseStudy = projectId => {
+        const project = allProjects.find(item => item.id === projectId);
+        if (!project || !project.case_study || !modal) return;
+
+        const cs = project.case_study;
+        if (modalBadge) modalBadge.textContent = project.category_label || 'Case Study';
+        if (modalTitle) modalTitle.textContent = project.title;
+
+        const capabilitiesHtml = (cs.capabilities || [])
+            .map(item => `<li>${item}</li>`)
+            .join('');
+
+        const resources = [];
+        if (project.live_url) {
+            resources.push(`<a href="${project.live_url}" target="_blank" rel="noreferrer" class="inline-link">Live Website (${project.live_url})</a>`);
         }
+        if (project.github_url) {
+            resources.push(`<a href="${project.github_url}" target="_blank" rel="noreferrer" class="inline-link">GitHub Repository</a>`);
+        }
+        if (!resources.length) {
+            resources.push('Client production deployment (private codebase)');
+        }
+
+        if (modalBody) {
+            modalBody.innerHTML = `
+                <div class="case-section"><h4>01. Overview</h4><p>${cs.overview}</p></div>
+                <div class="case-section"><h4>02. The problem</h4><p>${cs.problem}</p></div>
+                <div class="case-section"><h4>03. My contribution</h4><p>${cs.contribution}</p></div>
+                <div class="case-section"><h4>04. System capabilities</h4><ul class="editorial-list">${capabilitiesHtml}</ul></div>
+                <div class="case-section"><h4>05. Technical implementation</h4><p>${cs.implementation}</p></div>
+                <div class="case-section"><h4>06. Challenges and decisions</h4><p>${cs.challenges}</p></div>
+                <div class="case-section"><h4>07. Outcome</h4><p>${cs.outcome}</p></div>
+                <div class="case-section"><h4>08. Project resources</h4><p>${resources.join(' · ')}</p></div>
+            `;
+        }
+
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (modalClose) modalClose.focus();
     };
 
-    const renderFilterButtons = categories => {
-        if (!filterGroup) return;
-        filterGroup.innerHTML = '<button class="filter-btn active" data-filter="all" type="button">All</button>';
-        categories.forEach(category => {
-            const button = document.createElement('button');
-            button.className = 'filter-btn';
-            button.type = 'button';
-            button.dataset.filter = category;
-            button.textContent = formatCategoryName(category);
-            filterGroup.appendChild(button);
-        });
+    const closeCaseStudy = () => {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
     };
+
+    if (modalClose) {
+        modalClose.addEventListener('click', closeCaseStudy);
+    }
+
+    if (modal) {
+        modal.addEventListener('click', event => {
+            if (event.target === modal) closeCaseStudy();
+        });
+    }
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+            closeCaseStudy();
+        }
+    });
+
+    document.addEventListener('click', event => {
+        const trigger = event.target.closest('[data-case-study]');
+        if (!trigger) return;
+        openCaseStudy(trigger.dataset.caseStudy);
+    });
 
     const createProjectCard = project => {
         const article = document.createElement('article');
@@ -174,29 +227,30 @@ document.addEventListener('DOMContentLoaded', () => {
             .map(tech => `<span class="tech-tag">${tech}</span>`)
             .join('');
 
-        const problemBlock = project.problem
-            ? `<p class="project-problem">${project.problem}</p>`
-            : '';
+        const links = [];
+        if (project.case_study) {
+            links.push(`<button type="button" class="project-link" style="background:none;border:0;cursor:pointer;padding:0;" data-case-study="${project.id}">Read case study</button>`);
+        }
+        if (project.live_url) {
+            links.push(`<a href="${project.live_url}" class="project-link" target="_blank" rel="noreferrer">Live site <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`);
+        }
+        if (project.github_url) {
+            links.push(`<a href="${project.github_url}" class="project-link" target="_blank" rel="noreferrer">GitHub <i class="fab fa-github" aria-hidden="true"></i></a>`);
+        }
 
-        const liveLink = project.live_url
-            ? `<a href="${project.live_url}" class="project-link" target="_blank" rel="noreferrer">Visit live system <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`
-            : '';
-
-        const scopeNote = `<span class="project-link-muted">${project.associated_with || 'Production'}</span>`;
-        const badgeText = project.badge || (project.category ? project.category.toUpperCase() : 'Production');
+        const rightLabel = project.category_label || '';
 
         article.innerHTML = `
             <div class="project-card-header">
-                <span class="project-badge">${badgeText}</span>
+                <span class="project-badge">${project.status || 'System'}</span>
                 <span class="project-year">${project.date || ''}</span>
             </div>
             <h3>${project.title}</h3>
-            ${problemBlock}
             <p class="project-description">${project.description}</p>
             <div class="tech-tags">${techTags}</div>
             <div class="project-links">
-                ${liveLink}
-                ${scopeNote}
+                <div style="display:flex;gap:16px;flex-wrap:wrap;">${links.join('')}</div>
+                <span class="project-link-muted">${rightLabel}</span>
             </div>
         `;
         return article;
@@ -207,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const filteredProjects = allProjects.filter(project => {
             const inCategory = activeFilter === 'all' || project.category === activeFilter;
-            const searchPool = `${project.title} ${project.problem || ''} ${project.description} ${project.category} ${(project.technologies || []).join(' ')}`.toLowerCase();
+            const searchPool = `${project.title} ${project.description} ${project.category_label || ''} ${(project.technologies || []).join(' ')}`.toLowerCase();
             return inCategory && searchPool.includes(searchTerm);
         });
 
@@ -229,9 +283,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const data = await response.json();
             allProjects = data.projects || [];
-
-            const categories = [...new Set(allProjects.map(p => p.category).filter(Boolean))];
-            renderFilterButtons(categories);
             renderProjects();
 
             if (filterGroup) {

@@ -2,63 +2,162 @@
     "projects": [
         {
             "id": "malwaththa-motors-erp",
-            "title": "Malwaththa Motors — Dealership ERP & Web Platform",
-            "category": "erp",
-            "badge": "Commercial ERP",
+            "title": "Malwaththa Motors — Business Management & ERP System",
+            "category": "business",
+            "category_label": "Business & Management Systems",
+            "status": "Featured Case Study · Production",
             "date": "2025 – 2026",
-            "associated_with": "Client Production",
-            "problem": "Manual vehicle inventory tracking and paper-based invoicing created delays and stock discrepancies across dealership operations.",
-            "description": "Full-scale Enterprise Resource Planning (ERP) system and commercial web platform automating vehicle inventory, sales pipelines, client records, and transaction invoicing.",
+            "featured": true,
+            "description": "Integrated business management and ERP platform covering inventory, sales, returns, suppliers, employees, attendance, and commissions.",
             "technologies": ["React", "Vite", "Node.js", "Express", "PostgreSQL"],
-            "live_url": "https://malwaththamotors.com"
+            "live_url": "https://malwaththamotors.com",
+            "case_study": {
+                "overview": "A custom business management and Enterprise Resource Planning (ERP) system built for Malwaththa Motors to unify daily dealership, inventory, sales, and staff operations in a single web application.",
+                "problem": "Operational records across vehicle/parts inventory, sales transactions, supplier payables, employee attendance, and commission calculations were handled across disconnected manual workflows, creating reconciliation delays and reporting errors.",
+                "contribution": "Contributed across requirements analysis, relational schema planning, frontend module implementation, REST API integration, and deployment workflows.",
+                "capabilities": [
+                    "Inventory management and stock tracking",
+                    "Sales management, invoicing, and transaction records",
+                    "Returns and refunds processing",
+                    "Supplier management and purchase tracking",
+                    "Employee records and role management",
+                    "Attendance tracking",
+                    "Commissions and paysheet calculations"
+                ],
+                "implementation": "Built with a React and Vite frontend communicating with a Node.js and Express REST API, backed by a normalized PostgreSQL database for transactional integrity across stock, sales, and payroll records.",
+                "challenges": "Ensuring stock levels, returns, and employee commissions stayed consistent when transactions were updated or reversed required clear relational constraints and server-side validation rules.",
+                "outcome": "Deployed for active business use alongside the public web platform, replacing fragmented manual tracking with unified operational workflows."
+            }
         },
         {
             "id": "fit-auto-parts-erp",
-            "title": "Fit Auto Parts — Inventory ERP & Catalog System",
-            "category": "erp",
-            "badge": "Commercial ERP",
+            "title": "Fit Auto Parts — Inventory & Sales Management",
+            "category": "business",
+            "category_label": "Business & Management Systems",
+            "status": "Completed · Production",
             "date": "2025 – 2026",
-            "associated_with": "Client Production",
-            "problem": "Managing thousands of automotive spare part SKUs across suppliers and orders required a unified digital catalog and stock control workflow.",
-            "description": "Enterprise management and e-commerce catalog platform handling SKU categorization, stock replenishment workflows, order processing, and administrative dashboards.",
+            "description": "Inventory control, SKU categorization, and sales management workflows for an automotive spare parts distributor.",
             "technologies": ["React", "Vite", "Node.js", "Express", "PostgreSQL"],
-            "live_url": "https://fitautopart.com"
+            "live_url": "https://fitautopart.com",
+            "case_study": {
+                "overview": "An inventory and order management system tailored for Fit Auto Parts to organize spare parts stock, supplier replenishment, and sales order workflows.",
+                "problem": "High SKU volume in automotive spare parts made manual stock counting and order fulfillment slow and error-prone.",
+                "contribution": "Designed and built the catalog structure, stock tracking workflows, and administrative dashboard interfaces.",
+                "capabilities": [
+                    "SKU categorization and spare parts search",
+                    "Stock level tracking and replenishment alerts",
+                    "Order processing and sales workflow management"
+                ],
+                "implementation": "React + Vite client interface connected to Node.js/Express endpoints and PostgreSQL relational tables.",
+                "challenges": "Structuring fast part lookup across categories and vehicle compatibility attributes while keeping stock counts accurate.",
+                "outcome": "Live production system supporting daily catalog and inventory operations."
+            }
         },
         {
-            "id": "lunexflow",
-            "title": "Lunexflow — Business Workflow & Digital Solutions",
-            "category": "systems",
-            "badge": "Production System",
+            "id": "lunexflow-system",
+            "title": "Lunexflow — Business Workflow & Digital Platform",
+            "category": "business",
+            "category_label": "Business & Management Systems",
+            "status": "Completed · Production",
             "date": "2026",
-            "associated_with": "Production Web",
-            "problem": "Growing businesses needed a clear digital entry point to explore workflow automation and custom software solutions.",
-            "description": "Software and digital solutions web platform built for workflow automation services, modular service presentation, and client inquiry pipelines.",
+            "description": "Digital solutions and business workflow automation platform connecting client requirements with structured software delivery.",
             "technologies": ["React", "Vite", "Node.js", "Express", "PostgreSQL"],
             "live_url": "https://lunexflow.com"
         },
         {
-            "id": "highland-rovers",
-            "title": "Highland Rovers — Expedition & Fleet Booking",
-            "category": "web",
-            "badge": "Travel Platform",
+            "id": "malwaththa-web-store",
+            "title": "Malwaththa Motors — Website & Web Store",
+            "category": "ecommerce",
+            "category_label": "E-commerce & Business Websites",
+            "status": "Completed · Live",
             "date": "2025 – 2026",
-            "associated_with": "Client Production",
-            "problem": "Tour operators needed a structured online presence to present expedition fleets, custom itineraries, and capture booking inquiries.",
-            "description": "Expedition and fleet booking platform featuring dynamic fleet showcases, customized tour packages, and responsive booking inquiry workflows.",
-            "technologies": ["React", "Vite", "Node.js", "Express", "PostgreSQL"],
+            "description": "Public-facing automotive website and web store connected to underlying product catalog, customer inquiry, and business data workflows.",
+            "technologies": ["React", "Vite", "Node.js", "PostgreSQL", "E-Commerce"],
+            "live_url": "https://malwaththamotors.com"
+        },
+        {
+            "id": "fit-auto-parts-web",
+            "title": "Fit Auto Parts — E-Commerce Storefront",
+            "category": "ecommerce",
+            "category_label": "E-commerce & Business Websites",
+            "status": "Completed · Live",
+            "date": "2025 – 2026",
+            "description": "Customer-facing spare parts e-commerce storefront backed by live inventory categorization and order capture.",
+            "technologies": ["React", "Vite", "REST API", "PostgreSQL", "E-Commerce"],
+            "live_url": "https://fitautopart.com"
+        },
+        {
+            "id": "dasa-garage",
+            "title": "Dasa Garage — Automotive Service & Business Website",
+            "category": "ecommerce",
+            "category_label": "E-commerce & Business Websites",
+            "status": "Completed / Ongoing",
+            "date": "2025 – 2026",
+            "description": "Business website and service management presence for Dasa Garage, structuring vehicle service offerings and customer booking inquiries.",
+            "technologies": ["React", "Vite", "Web Platform", "Service Workflows"]
+        },
+        {
+            "id": "highland-rovers",
+            "title": "Highland Rovers — Expedition & Fleet Booking Website",
+            "category": "ecommerce",
+            "category_label": "E-commerce & Business Websites",
+            "status": "Completed · Live",
+            "date": "2025 – 2026",
+            "description": "Travel and expedition booking website featuring dynamic fleet showcases, tour packages, and structured customer inquiry handling.",
+            "technologies": ["React", "Vite", "Node.js", "Booking Workflows"],
             "live_url": "https://highlandrovers.online"
         },
         {
             "id": "humanity-lanka",
             "title": "Humanity Lanka — Community & Outreach Platform",
-            "category": "web",
-            "badge": "Community Web",
+            "category": "ecommerce",
+            "category_label": "E-commerce & Business Websites",
+            "status": "Completed · Live",
             "date": "2025 – 2026",
-            "associated_with": "Non-Profit Production",
-            "problem": "Community initiatives needed an accessible digital hub to coordinate outreach programs, volunteer engagement, and donor transparency.",
-            "description": "Official web platform built for community outreach, initiative showcases, and volunteer engagement with accessible, mobile-first layouts.",
-            "technologies": ["React", "Vite", "Node.js", "Express", "PostgreSQL"],
+            "description": "Digital platform for community outreach, initiative reporting, and volunteer coordination with accessible mobile-first layouts.",
+            "technologies": ["React", "Vite", "PostgreSQL", "Community Platform"],
             "live_url": "https://humanitylanka.com"
+        },
+        {
+            "id": "lankastudy-ai",
+            "title": "LankaStudy AI — Intelligent Learning Platform",
+            "category": "ai",
+            "category_label": "AI-Powered & Intelligent Applications",
+            "status": "Academic / Technical Exploration",
+            "date": "2026",
+            "description": "AI-assisted educational platform concept exploring structured study assistance, localized learning workflows, and intelligent content retrieval.",
+            "technologies": ["Python", "AI Workflows", "NLP", "Web Integration"]
+        },
+        {
+            "id": "ionosphere-classification",
+            "title": "Ionosphere Classification Model",
+            "category": "ai",
+            "category_label": "AI-Powered & Intelligent Applications",
+            "status": "Academic ML Experiment",
+            "date": "2025 – 2026",
+            "description": "Supervised machine learning experiment classifying radar returns from the ionosphere using feature preprocessing and model evaluation metrics.",
+            "technologies": ["Python", "Scikit-Learn", "Classification", "ML Evaluation"]
+        },
+        {
+            "id": "sms-spam-nlp",
+            "title": "SMS Spam Classification using NLP",
+            "category": "ai",
+            "category_label": "AI-Powered & Intelligent Applications",
+            "status": "Academic NLP Experiment",
+            "date": "2025 – 2026",
+            "description": "Natural Language Processing pipeline applying text tokenization, TF-IDF vectorization, and binary classification to filter spam SMS messages.",
+            "technologies": ["Python", "NLP", "TF-IDF", "Scikit-Learn"]
+        },
+        {
+            "id": "phishing-detection-ai",
+            "title": "Phishing Website Detection AI",
+            "category": "ai",
+            "category_label": "AI-Powered & Intelligent Applications",
+            "status": "Technical Experiment",
+            "date": "2026",
+            "description": "Experimental machine learning pipeline evaluating URL and lexical features to classify potential phishing websites.",
+            "technologies": ["Python", "Machine Learning", "Feature Engineering"],
+            "github_url": "https://github.com/randikanawarathne/phishing_website_detection_ai"
         }
     ]
 }
