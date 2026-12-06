@@ -139,22 +139,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Subtle Desktop Cursor Micro-Parallax on Hero Portrait
+    // Subtle Desktop Cursor Micro-Parallax on Hero Halftone Layer
     const heroSection = document.getElementById('home');
-    const portraitFrame = document.querySelector('.portrait-frame');
+    const heroBgLayer = document.querySelector('.hero-bg-layer');
     const canHover = window.matchMedia('(hover: hover)').matches;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (heroSection && portraitFrame && canHover && !reducedMotion) {
+    if (heroSection && heroBgLayer && canHover && !reducedMotion) {
         heroSection.addEventListener('mousemove', event => {
             const rect = heroSection.getBoundingClientRect();
             const normX = (event.clientX - rect.left) / rect.width - 0.5;
             const normY = (event.clientY - rect.top) / rect.height - 0.5;
-            portraitFrame.style.transform = `translate3d(${(normX * 6).toFixed(2)}px, ${(normY * 6).toFixed(2)}px, 0)`;
+            heroBgLayer.style.transform = `scale(1.02) translate3d(${(normX * -8).toFixed(2)}px, ${(normY * -8).toFixed(2)}px, 0)`;
         });
 
         heroSection.addEventListener('mouseleave', () => {
-            portraitFrame.style.transform = 'translate3d(0, 0, 0)';
+            heroBgLayer.style.transform = 'scale(1.02) translate3d(0, 0, 0)';
         });
     }
 
