@@ -491,7 +491,7 @@ body.theme-dark .site-header {
 }
 
 .hero-copy .btn-seal {
-    border-color: rgba(247, 244, 238, 0.25);
+    border: 0;
     background-color: #f7f4ee;
     color: #161513;
 }
@@ -595,7 +595,7 @@ body.theme-dark .site-header {
     padding: 0;
     overflow: hidden;
     gap: 0;
-    border: 1px solid var(--text);
+    border: 0;
     background-color: var(--text);
     color: var(--surface);
 }
@@ -603,10 +603,10 @@ body.theme-dark .site-header {
 .seal-mark {
     display: inline-grid;
     place-items: center;
-    width: 42px;
+    width: 44px;
     height: 100%;
     background-color: var(--accent);
-    color: var(--on-accent);
+    color: #fdfbf7;
     font-family: var(--font-display);
     font-size: 14px;
     font-weight: 500;
