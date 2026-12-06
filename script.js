@@ -132,16 +132,20 @@ document.addEventListener('DOMContentLoaded', () => {
         revealObserver.observe(element);
     });
 
-    // 3-Beat Hero Choreographed Entrance
+    // 3-Beat Hero Choreographed Entrance + Halftone Background Reveal
+    const heroSection = document.getElementById('home');
+    const heroBgLayer = document.querySelector('.hero-bg-layer');
+
     window.requestAnimationFrame(() => {
+        if (heroBgLayer) {
+            heroBgLayer.classList.add('active');
+        }
         document.querySelectorAll('.hero-beat').forEach(beat => {
             beat.classList.add('active');
         });
     });
 
     // Subtle Desktop Cursor Micro-Parallax on Hero Halftone Layer
-    const heroSection = document.getElementById('home');
-    const heroBgLayer = document.querySelector('.hero-bg-layer');
     const canHover = window.matchMedia('(hover: hover)').matches;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -150,11 +154,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const rect = heroSection.getBoundingClientRect();
             const normX = (event.clientX - rect.left) / rect.width - 0.5;
             const normY = (event.clientY - rect.top) / rect.height - 0.5;
-            heroBgLayer.style.transform = `scale(1.02) translate3d(${(normX * -8).toFixed(2)}px, ${(normY * -8).toFixed(2)}px, 0)`;
+            heroBgLayer.style.setProperty('--hero-px', `${(normX * -8).toFixed(2)}px`);
+            heroBgLayer.style.setProperty('--hero-py', `${(normY * -8).toFixed(2)}px`);
         });
 
         heroSection.addEventListener('mouseleave', () => {
-            heroBgLayer.style.transform = 'scale(1.02) translate3d(0, 0, 0)';
+            heroBgLayer.style.setProperty('--hero-px', '0px');
+            heroBgLayer.style.setProperty('--hero-py', '0px');
         });
     }
 
