@@ -490,10 +490,23 @@ body.theme-dark .site-header {
     color: #f7f4ee;
 }
 
-.hero-copy .btn-seal {
+.btn-hero-primary {
+    background-color: #c4533a;
+    color: #fdfbf7;
     border: 0;
-    background-color: #f7f4ee;
-    color: #161513;
+}
+
+.btn-hero-primary:hover {
+    background-color: #d46249;
+}
+
+.btn-arrow {
+    font-size: 12px;
+    transition: transform 0.2s var(--ease);
+}
+
+.btn-hero-primary:hover .btn-arrow {
+    transform: translateX(4px);
 }
 
 .hero-copy .hero-pillars span {
