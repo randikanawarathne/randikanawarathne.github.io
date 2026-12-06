@@ -2,13 +2,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const body = document.body;
     const navBar = document.getElementById('navbar');
     const themeToggle = document.getElementById('theme-toggle');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
     const mobileToggle = document.getElementById('mobile-toggle');
     const navLinksWrap = document.getElementById('nav-links');
     const navLinks = document.querySelectorAll('.nav-links a');
     const scrollProgress = document.getElementById('scroll-progress');
     const backToTop = document.getElementById('back-to-top');
     const toast = document.getElementById('toast');
-    const greeting = document.getElementById('greeting');
     const projectSearch = document.getElementById('project-search');
     const filterGroup = document.getElementById('filter-group');
     const projectsGrid = document.getElementById('projects-grid');
@@ -20,7 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeFilter = 'all';
     let searchTerm = '';
 
-    // Toast notification
     const showToast = message => {
         if (!toast) return;
         toast.textContent = message;
@@ -31,48 +30,36 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 2600);
     };
 
-    // Greeting according to time of day
-    const setGreeting = () => {
-        if (!greeting) return;
-        const hour = new Date().getHours();
-        if (hour < 12) {
-            greeting.textContent = 'Good morning. Welcome to my engineering workspace.';
-        } else if (hour < 18) {
-            greeting.textContent = 'Good afternoon. Explore my production platforms and systems.';
-        } else {
-            greeting.textContent = 'Good evening. Thanks for reviewing my commercial builds.';
-        }
-    };
-
-    // Dark / Light Theme
     const setTheme = theme => {
-        body.classList.toggle('theme-light', theme === 'light');
-        body.classList.toggle('theme-dark', theme !== 'light');
+        const isDark = theme === 'dark';
+        body.classList.toggle('theme-dark', isDark);
+        body.classList.toggle('theme-light', !isDark);
         localStorage.setItem('portfolio-theme', theme);
+
+        if (themeMeta) {
+            themeMeta.setAttribute('content', isDark ? '#161513' : '#f7f4ee');
+        }
 
         if (themeToggle) {
             const icon = themeToggle.querySelector('i');
             const label = themeToggle.querySelector('span');
-            const isLight = theme === 'light';
-            if (icon) icon.className = isLight ? 'fas fa-sun' : 'fas fa-moon';
-            if (label) label.textContent = isLight ? 'Light Mode' : 'Dark Mode';
+            if (icon) icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            if (label) label.textContent = isDark ? 'Light' : 'Dark';
         }
     };
 
     const initTheme = () => {
         const savedTheme = localStorage.getItem('portfolio-theme');
-        const systemLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-        setTheme(savedTheme || (systemLight ? 'light' : 'dark'));
+        setTheme(savedTheme || 'light');
     };
 
     if (themeToggle) {
         themeToggle.addEventListener('click', () => {
-            const nextTheme = body.classList.contains('theme-light') ? 'dark' : 'light';
+            const nextTheme = body.classList.contains('theme-dark') ? 'light' : 'dark';
             setTheme(nextTheme);
         });
     }
 
-    // Mobile Navigation Toggle
     const closeMobileMenu = () => {
         if (!navLinksWrap || !mobileToggle) return;
         navLinksWrap.classList.remove('open');
@@ -86,7 +73,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Smooth Scroll
     const scrollToSection = targetSelector => {
         const target = document.querySelector(targetSelector);
         if (!target || !navBar) return;
@@ -106,56 +92,25 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Reveal on scroll
     const revealObserver = new IntersectionObserver(
         entries => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
                 }
             });
         },
-        { threshold: 0.15 }
+        { threshold: 0.12 }
     );
 
     document.querySelectorAll('.reveal').forEach(element => {
         revealObserver.observe(element);
     });
 
-    // Stat Counters
-    const counterObserver = new IntersectionObserver(
-        entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-
-                const counter = entry.target;
-                const target = Number(counter.dataset.target || 0);
-                let current = 0;
-                const step = Math.max(1, Math.ceil(target / 25));
-
-                const tick = () => {
-                    current += step;
-                    if (current >= target) {
-                        counter.textContent = `${target}${target === 100 ? '%' : '+'}`;
-                        return;
-                    }
-                    counter.textContent = current;
-                    window.requestAnimationFrame(tick);
-                };
-
-                tick();
-                counterObserver.unobserve(counter);
-            });
-        },
-        { threshold: 0.5 }
-    );
-
-    document.querySelectorAll('.counter').forEach(counter => counterObserver.observe(counter));
-
-    // Scroll UI (Progress bar, Back-to-top, Active Nav)
     const updateActiveNav = () => {
         const sections = document.querySelectorAll('main section');
-        const offset = (navBar ? navBar.offsetHeight : 70) + 100;
+        const offset = (navBar ? navBar.offsetHeight : 64) + 120;
         let currentId = 'home';
 
         sections.forEach(section => {
@@ -189,11 +144,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Projects Loading & Filtering
     const formatCategoryName = category => {
         switch (category) {
-            case 'erp': return 'ERP Systems';
-            case 'systems': return 'Web Systems';
+            case 'erp': return 'ERP & Business';
+            case 'systems': return 'Workflow Systems';
             case 'web': return 'Web Platforms';
             default: return category.charAt(0).toUpperCase() + category.slice(1);
         }
@@ -201,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const renderFilterButtons = categories => {
         if (!filterGroup) return;
-        filterGroup.innerHTML = '<button class="filter-btn active" data-filter="all" type="button">All Projects</button>';
+        filterGroup.innerHTML = '<button class="filter-btn active" data-filter="all" type="button">All</button>';
         categories.forEach(category => {
             const button = document.createElement('button');
             button.className = 'filter-btn';
@@ -220,18 +174,16 @@ document.addEventListener('DOMContentLoaded', () => {
             .map(tech => `<span class="tech-tag">${tech}</span>`)
             .join('');
 
-        const liveLink = project.live_url
-            ? `<a href="${project.live_url}" class="project-link primary" target="_blank" rel="noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> Live System</a>`
+        const problemBlock = project.problem
+            ? `<p class="project-problem">${project.problem}</p>`
             : '';
 
-        const isRootProfile = !project.github_url || project.github_url.replace(/\/+$/, '') === 'https://github.com/randikanawarathne';
+        const liveLink = project.live_url
+            ? `<a href="${project.live_url}" class="project-link" target="_blank" rel="noreferrer">Visit live system <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`
+            : '';
 
-        const githubLink = !isRootProfile
-            ? `<a href="${project.github_url}" class="project-link" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> Repository</a>`
-            : `<span class="project-link-muted" title="Commercial Client Production — Private Codebase"><i class="fas fa-lock"></i> Client Production</span>`;
-
-
-        const badgeText = project.badge || (project.category ? project.category.toUpperCase() : 'PRODUCTION');
+        const scopeNote = `<span class="project-link-muted">${project.associated_with || 'Production'}</span>`;
+        const badgeText = project.badge || (project.category ? project.category.toUpperCase() : 'Production');
 
         article.innerHTML = `
             <div class="project-card-header">
@@ -239,11 +191,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="project-year">${project.date || ''}</span>
             </div>
             <h3>${project.title}</h3>
+            ${problemBlock}
             <p class="project-description">${project.description}</p>
             <div class="tech-tags">${techTags}</div>
             <div class="project-links">
                 ${liveLink}
-                ${githubLink}
+                ${scopeNote}
             </div>
         `;
         return article;
@@ -254,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const filteredProjects = allProjects.filter(project => {
             const inCategory = activeFilter === 'all' || project.category === activeFilter;
-            const searchPool = `${project.title} ${project.description} ${project.category} ${(project.technologies || []).join(' ')}`.toLowerCase();
+            const searchPool = `${project.title} ${project.problem || ''} ${project.description} ${project.category} ${(project.technologies || []).join(' ')}`.toLowerCase();
             return inCategory && searchPool.includes(searchTerm);
         });
 
@@ -294,7 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) {
             console.error('Error loading projects:', error);
             if (emptyState) {
-                emptyState.textContent = 'Projects could not be loaded at the moment.';
+                emptyState.textContent = 'Projects could not be loaded right now.';
                 emptyState.classList.remove('hidden');
             }
         }
@@ -307,20 +260,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Copy Email to Clipboard
     if (copyEmailButton) {
         copyEmailButton.addEventListener('click', async () => {
             const email = copyEmailButton.dataset.email || 'randikasl1234@gmail.com';
             try {
                 await navigator.clipboard.writeText(email);
-                showToast('Email address copied to clipboard!');
+                showToast('Email copied to clipboard');
             } catch (err) {
                 showToast(`Email: ${email}`);
             }
         });
     }
 
-    // Form Validation & Seamless AJAX Submission
     const validateEmail = email => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
     const setFieldError = (field, message) => {
@@ -357,7 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (!messageField.value.trim() || messageField.value.trim().length < 10) {
-                setFieldError(messageField, 'Please provide a project description (at least 10 characters).');
+                setFieldError(messageField, 'Please write at least 10 characters.');
                 isValid = false;
             }
 
@@ -365,7 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const originalBtnHtml = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.innerHTML = 'Sending...';
 
             try {
                 const formData = new FormData(contactForm);
@@ -376,14 +327,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 if (response.ok) {
-                    showToast('Message sent successfully! I will reply shortly.');
+                    showToast('Message sent. Thank you for reaching out.');
                     contactForm.reset();
                 } else {
                     throw new Error('Form submission failed');
                 }
             } catch (error) {
                 console.error('Contact submit error:', error);
-                showToast('Failed to send message. Please email randikasl1234@gmail.com directly.');
+                showToast('Could not send message. Please email randikasl1234@gmail.com directly.');
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalBtnHtml;
@@ -391,14 +342,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Current Year
     const yearSpan = document.getElementById('current-year');
     if (yearSpan) {
         yearSpan.textContent = String(new Date().getFullYear());
     }
 
-    // Initializations
-    setGreeting();
     initTheme();
     initProjects();
     updateScrollUI();

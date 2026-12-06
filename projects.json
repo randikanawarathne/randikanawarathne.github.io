@@ -2,63 +2,63 @@
     "projects": [
         {
             "id": "malwaththa-motors-erp",
-            "title": "Malwaththa Motors ERP & Web Platform",
+            "title": "Malwaththa Motors — Dealership ERP & Web Platform",
             "category": "erp",
-            "description": "Full-scale Enterprise Resource Planning (ERP) system and commercial web platform for Malwaththa Motors. Automates vehicle inventory management, sales pipelines, client records, and transaction invoicing.",
-            "technologies": ["React", "Vite", "Node.js", "Express", "PostgreSQL", "ERP Architecture"],
-            "github_url": "https://github.com/randikanawarathne",
-            "live_url": "https://malwaththamotors.com",
-            "associated_with": "Commercial Production",
-            "date": "2025 - 2026",
-            "badge": "Commercial ERP"
+            "badge": "Commercial ERP",
+            "date": "2025 – 2026",
+            "associated_with": "Client Production",
+            "problem": "Manual vehicle inventory tracking and paper-based invoicing created delays and stock discrepancies across dealership operations.",
+            "description": "Full-scale Enterprise Resource Planning (ERP) system and commercial web platform automating vehicle inventory, sales pipelines, client records, and transaction invoicing.",
+            "technologies": ["React", "Vite", "Node.js", "Express", "PostgreSQL"],
+            "live_url": "https://malwaththamotors.com"
         },
         {
             "id": "fit-auto-parts-erp",
-            "title": "Fit Auto Parts ERP & Inventory System",
+            "title": "Fit Auto Parts — Inventory ERP & Catalog System",
             "category": "erp",
-            "description": "Complete enterprise management and catalog platform for an automotive spare parts distributor. Handles extensive stock inventory, SKU categorization, order processing workflows, and administrative dashboards.",
-            "technologies": ["React", "Vite", "Node.js", "Express", "PostgreSQL", "Inventory Systems"],
-            "github_url": "https://github.com/randikanawarathne",
-            "live_url": "https://fitautopart.com",
-            "associated_with": "Commercial Production",
-            "date": "2025 - 2026",
-            "badge": "Commercial ERP"
+            "badge": "Commercial ERP",
+            "date": "2025 – 2026",
+            "associated_with": "Client Production",
+            "problem": "Managing thousands of automotive spare part SKUs across suppliers and orders required a unified digital catalog and stock control workflow.",
+            "description": "Enterprise management and e-commerce catalog platform handling SKU categorization, stock replenishment workflows, order processing, and administrative dashboards.",
+            "technologies": ["React", "Vite", "Node.js", "Express", "PostgreSQL"],
+            "live_url": "https://fitautopart.com"
         },
         {
             "id": "lunexflow",
             "title": "Lunexflow — Business Workflow & Digital Solutions",
             "category": "systems",
-            "description": "Modern software and digital solutions web platform engineered for workflow automation and modern digital services. Built with high-performance React frontends, robust Express endpoints, and PostgreSQL data persistence.",
-            "technologies": ["React", "Vite", "Node.js", "Express", "PostgreSQL", "Workflow Automation"],
-            "github_url": "https://github.com/randikanawarathne",
-            "live_url": "https://lunexflow.com",
-            "associated_with": "Production System",
+            "badge": "Production System",
             "date": "2026",
-            "badge": "Production Web"
+            "associated_with": "Production Web",
+            "problem": "Growing businesses needed a clear digital entry point to explore workflow automation and custom software solutions.",
+            "description": "Software and digital solutions web platform built for workflow automation services, modular service presentation, and client inquiry pipelines.",
+            "technologies": ["React", "Vite", "Node.js", "Express", "PostgreSQL"],
+            "live_url": "https://lunexflow.com"
         },
         {
             "id": "highland-rovers",
-            "title": "Highland Rovers — Expedition & Travel Platform",
+            "title": "Highland Rovers — Expedition & Fleet Booking",
             "category": "web",
-            "description": "Online presence and fleet booking platform for Highland Rovers travel expeditions. Features dynamic fleet showcases, custom tour packages, interactive booking inquiry workflows, and responsive UI.",
-            "technologies": ["React", "Vite", "Node.js", "Express", "PostgreSQL", "Booking Engine"],
-            "github_url": "https://github.com/randikanawarathne",
-            "live_url": "https://highlandrovers.online",
+            "badge": "Travel Platform",
+            "date": "2025 – 2026",
             "associated_with": "Client Production",
-            "date": "2025 - 2026",
-            "badge": "Travel Platform"
+            "problem": "Tour operators needed a structured online presence to present expedition fleets, custom itineraries, and capture booking inquiries.",
+            "description": "Expedition and fleet booking platform featuring dynamic fleet showcases, customized tour packages, and responsive booking inquiry workflows.",
+            "technologies": ["React", "Vite", "Node.js", "Express", "PostgreSQL"],
+            "live_url": "https://highlandrovers.online"
         },
         {
             "id": "humanity-lanka",
-            "title": "Humanity Lanka — Community & Non-Profit Platform",
+            "title": "Humanity Lanka — Community & Outreach Platform",
             "category": "web",
-            "description": "Official digital web platform built for community outreach, initiatives showcase, and volunteer/donor engagement. Designed with accessible layouts, mobile responsiveness, and clean PostgreSQL-backed data architecture.",
-            "technologies": ["React", "Vite", "Node.js", "Express", "PostgreSQL", "Community Platform"],
-            "github_url": "https://github.com/randikanawarathne",
-            "live_url": "https://humanitylanka.com",
+            "badge": "Community Web",
+            "date": "2025 – 2026",
             "associated_with": "Non-Profit Production",
-            "date": "2025 - 2026",
-            "badge": "Community Web"
+            "problem": "Community initiatives needed an accessible digital hub to coordinate outreach programs, volunteer engagement, and donor transparency.",
+            "description": "Official web platform built for community outreach, initiative showcases, and volunteer engagement with accessible, mobile-first layouts.",
+            "technologies": ["React", "Vite", "Node.js", "Express", "PostgreSQL"],
+            "live_url": "https://humanitylanka.com"
         }
     ]
 }
