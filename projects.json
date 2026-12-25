@@ -98,13 +98,13 @@
         },
         {
             "id": "highland-rovers",
-            "title": "Highland Rovers — Expedition & Fleet Booking Website",
+            "title": "Highland Rovers — Scouting Community Website",
             "category": "ecommerce",
             "category_label": "E-commerce & Business Websites",
             "status": "Completed · Live",
             "date": "2025 – 2026",
-            "description": "Travel and expedition booking website featuring dynamic fleet showcases, tour packages, and structured customer inquiry handling.",
-            "technologies": ["React", "Vite", "Node.js", "Booking Workflows"],
+            "description": "Website for the 235th Highland Rover Crew, built to coordinate outdoor events, share scouting resources, and connect members.",
+            "technologies": ["React", "Vite", "Node.js", "Community Platform"],
             "live_url": "https://highlandrovers.online"
         },
         {

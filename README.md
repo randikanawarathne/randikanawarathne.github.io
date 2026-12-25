@@ -10,7 +10,7 @@ Personal engineering portfolio showcasing commercial web platforms, Enterprise R
 
 - **Role:** Full-Stack Software Engineer & Systems Developer
 - **Education:** Undergraduate at Sri Lanka Institute of Information Technology (SLIIT)
-- **Consulting:** Former Remote Associate IT Consultant at Nexora Labs (London, UK)
+- **Experience:** Former Information Technology Associate at Nexora Labs (UK, remote)
 - **Primary Stack:** **PERN Stack** (PostgreSQL, Express, React, Node.js) + **Vite**
 - **Frontend:** React 18+, Vite, Modern JavaScript (ES6+), HTML5, CSS3, Responsive Design
 - **Backend:** Node.js, Express, RESTful APIs, Middleware, Invoicing Engines
@@ -34,9 +34,9 @@ Personal engineering portfolio showcasing commercial web platforms, Enterprise R
   *Stack: React, Vite, Node.js, Express, PostgreSQL*  
   Business workflow automation and digital software solutions presentation platform.
 
-- **Highland Rovers Travel Platform** (`https://highlandrovers.online`)  
+- **Highland Rovers Scouting Website** (`https://highlandrovers.online`)  
   *Stack: React, Vite, Node.js, Express, PostgreSQL*  
-  Expedition and fleet booking web platform with dynamic tour itineraries and inquiry handling.
+  Community website for a Rover Scout crew, with events and scouting resources.
 
 - **Humanity Lanka Community Platform** (`https://humanitylanka.com`)  
   *Stack: React, Vite, Node.js, Express, PostgreSQL*  
