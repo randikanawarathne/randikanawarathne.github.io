@@ -1,627 +1,526 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f7f4ee">
-    <meta name="description" content="Randika Nawarathne — AI / ML Undergraduate at SLIIT building ERP, inventory, sales, e-commerce, and business management systems.">
-    <title>Randika Nawarathne — Building intelligent systems for real-world needs</title>
-
-    <!-- Open Graph / Social Sharing -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://randikanawarathne.github.io/">
-    <meta property="og:title" content="Randika Nawarathne — I build systems that turn ideas into practical solutions.">
-    <meta property="og:description" content="AI / ML Undergraduate at SLIIT building ERP, inventory, sales, e-commerce, and business systems.">
-    <meta property="og:image" content="https://randikanawarathne.github.io/assets/New%20Profile%20pic.jpg">
-
-    <!-- Twitter Meta -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Randika Nawarathne — I build systems that turn ideas into practical solutions.">
-    <meta name="twitter:description" content="AI / ML Undergraduate at SLIIT building practical software systems.">
-    <meta name="twitter:image" content="https://randikanawarathne.github.io/assets/New%20Profile%20pic.jpg">
-
-    <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23b84a32'/><text x='50%' y='54%' dominant-baseline='central' text-anchor='middle' font-family='Georgia,serif' font-weight='600' font-size='44' fill='%23fdfbf7'>RN</text></svg>">
-
-    <!-- Editorial Typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randika Nawarathne | Full stack and AI developer</title>
+  <meta name="description" content="Full stack developer and AI student in Kandy, Sri Lanka. Business systems in daily use, features shipped with a UK team, and machine learning projects with published test results.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://randikanawarathne.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://randikanawarathne.github.io/">
+  <meta property="og:title" content="Randika Nawarathne takes software from first requirement to daily use">
+  <meta property="og:description" content="Business systems, client websites and machine learning experiments, with the problem, the stack and my role for each.">
+  <meta property="og:image" content="https://randikanawarathne.github.io/assets/og.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23b84a32'/><text x='50' y='67' text-anchor='middle' font-family='Arial,sans-serif' font-weight='600' font-size='46' fill='%23fff'>RN</text></svg>">
+  <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>try { document.documentElement.style.colorScheme = localStorage.getItem('theme') || '' } catch {}</script>
+  <script src="app.js" defer></script>
 </head>
-<body class="theme-light">
-    <div class="scroll-progress" id="scroll-progress"></div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <header class="site-header" id="navbar">
-        <div class="container nav-shell">
-            <a href="#home" class="logo">
-                <img src="assets/New%20Profile%20pic.jpg" alt="Randika Nawarathne" class="logo-mark">
-                <span class="logo-text">Randika Nawarathne</span>
-            </a>
-
-            <nav class="main-nav" aria-label="Primary navigation">
-                <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <ul class="nav-links" id="nav-links">
-                    <li><a href="#home" class="active"><span class="nav-num">00</span>Home</a></li>
-                    <li><a href="#about"><span class="nav-num">01</span>About</a></li>
-                    <li><a href="#experience"><span class="nav-num">02</span>Experience</a></li>
-                    <li><a href="#projects"><span class="nav-num">03</span>Systems</a></li>
-                    <li><a href="#ai-ml"><span class="nav-num">04</span>AI &amp; ML</a></li>
-                    <li><a href="#creative"><span class="nav-num">05</span>Creative</a></li>
-                    <li><a href="#leadership"><span class="nav-num">06</span>Leadership</a></li>
-                    <li><a href="#education"><span class="nav-num">07</span>Education</a></li>
-                    <li><a href="#contact"><span class="nav-num">08</span>Contact</a></li>
-                </ul>
-            </nav>
-
-            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
-                <i class="fas fa-moon"></i>
-                <span>Dark</span>
-            </button>
-        </div>
-    </header>
-
-    <main>
-        <!-- 01 — HERO -->
-        <section id="home" class="hero section">
-            <div class="hero-bg-layer" aria-hidden="true"></div>
-            <div class="container hero-grid">
-                <div class="hero-copy">
-                    <div class="hero-beat hero-beat-1">
-                        <p class="eyebrow">AI · Software · Systems</p>
-                        <h1>I build systems that turn ideas into practical solutions.</h1>
-                    </div>
-                    <div class="hero-beat hero-beat-2">
-                        <p class="hero-description">
-                            I'm Randika Nawarathne, an AI / ML Undergraduate at SLIIT interested in software engineering, intelligent technologies, and building real-world digital systems.
-                        </p>
-                        <div class="hero-actions">
-                            <a href="#projects" class="btn btn-hero-primary">Explore my work <i class="fas fa-arrow-right btn-arrow" aria-hidden="true"></i></a>
-                            <a href="#about" class="btn btn-hero-secondary">About me</a>
-                            <a href="assets/Randika_Nawarathne_CV.pdf" download class="btn btn-hero-ghost"><i class="fas fa-file-pdf" aria-hidden="true"></i> Download CV</a>
-                        </div>
-                        <div class="hero-pillars" aria-label="Core capabilities">
-                            <span>System Building</span>
-                            <span>AI &amp; ML</span>
-                            <span>Software Engineering</span>
-                            <span>Creative Design</span>
-                        </div>
-                    </div>
-                    <div class="hero-facts hero-beat hero-beat-3">
-                        <div class="status-line">
-                            <span class="status-dot" aria-hidden="true"></span>
-                            <span>Building completed &amp; ongoing systems</span>
-                        </div>
-                        <dl class="fact-list-inline">
-                            <div>
-                                <dt>Current Role</dt>
-                                <dd>AI / ML Undergraduate at SLIIT</dd>
-                            </div>
-                            <div>
-                                <dt>Experience</dt>
-                                <dd>6 Months · Nexora Labs (UK)</dd>
-                            </div>
-                            <div>
-                                <dt>Systems</dt>
-                                <dd>ERP · Inventory · Sales · E-Commerce</dd>
-                            </div>
-                        </dl>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 02 — ABOUT -->
-        <section id="about" class="section section-tinted">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="section-kicker">01 — About</p>
-                    <h2 class="section-title">A little about my journey.</h2>
-                    <p class="section-intro">Combining AI &amp; Machine Learning knowledge, software engineering, and practical system building to address real-world business needs.</p>
-                </div>
-
-                <div class="about-layout">
-                    <article class="about-narrative card reveal">
-                        <h3>Building intelligent systems for real-world needs</h3>
-                        <p>
-                            I am an <strong>AI / ML Undergraduate at SLIIT</strong> focused on software engineering and practical system building. Alongside my degree, I build completed and ongoing software systems—including ERP, inventory management, sales management, e-commerce, and business management platforms.
-                        </p>
-                        <p>
-                            My engineering perspective starts with understanding how a business actually operates: where manual workflows break down, how data moves between inventory, sales, suppliers, and staff, and how clean software architecture solves those problems reliably.
-                        </p>
-                        <p>
-                            AI &amp; Machine Learning remains my long-term technical direction, while practical system building provides concrete evidence of how I deliver functional software today—supported by modern AI-assisted development tools, creative media skills, and years of scouting leadership.
-                        </p>
-                    </article>
-
-                    <div class="identity-grid">
-                        <article class="identity-card card reveal">
-                            <span class="mono-index">01 · Primary</span>
-                            <h3>Software &amp; System Building</h3>
-                            <p>Designing and building ERP, inventory, sales, e-commerce, and business management systems that address real operational workflows.</p>
-                        </article>
-                        <article class="identity-card card reveal">
-                            <span class="mono-index">02 · Direction</span>
-                            <h3>AI &amp; Machine Learning</h3>
-                            <p>Undergraduate specialization in AI &amp; ML at SLIIT—exploring Python, supervised classification, NLP, and intelligent applications.</p>
-                        </article>
-                        <article class="identity-card card reveal">
-                            <span class="mono-index">03 · Workflow</span>
-                            <h3>AI-Assisted Development</h3>
-                            <p>Integrating modern AI tools into requirements research, architecture planning, debugging, and code validation.</p>
-                        </article>
-                        <article class="identity-card card reveal">
-                            <span class="mono-index">04 · Complementary</span>
-                            <h3>Creative Design &amp; Leadership</h3>
-                            <p>Visual communication with Adobe Creative Suite alongside discipline and teamwork built through President's Scout and Army Cadet leadership.</p>
-                        </article>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 03 — EXPERIENCE -->
-        <section id="experience" class="section">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="section-kicker">02 — Experience</p>
-                    <h2 class="section-title">Learning through real-world work.</h2>
-                    <p class="section-intro">A clear distinction between employment and independent business system building.</p>
-                </div>
-
-                <div class="experience-grid">
-                    <article class="experience-card card reveal">
-                        <div class="experience-header">
-                            <div>
-                                <span class="role-type">Independent System Building</span>
-                                <h3>Business Systems &amp; Web Developer</h3>
-                                <div class="experience-company">
-                                    <i class="fas fa-cubes" aria-hidden="true"></i>
-                                    <span>Completed &amp; Ongoing Projects</span>
-                                </div>
-                            </div>
-                            <span class="mono-tag">2025 – Present</span>
-                        </div>
-                        <p class="experience-summary">
-                            Building completed and ongoing ERP, inventory management, sales management, e-commerce, and business management systems for real commercial clients.
-                        </p>
-                        <ul class="editorial-list">
-                            <li>Built <a href="https://malwaththamotors.com" target="_blank" rel="noreferrer" class="inline-link">Malwaththa Motors ERP &amp; web store</a> covering inventory, sales, returns, suppliers, employees, attendance, and commissions.</li>
-                            <li>Delivered <a href="https://fitautopart.com" target="_blank" rel="noreferrer" class="inline-link">Fit Auto Parts</a>, Dasa Garage, <a href="https://lunexflow.com" target="_blank" rel="noreferrer" class="inline-link">Lunexflow</a>, <a href="https://highlandrovers.online" target="_blank" rel="noreferrer" class="inline-link">Highland Rovers</a>, and <a href="https://humanitylanka.com" target="_blank" rel="noreferrer" class="inline-link">Humanity Lanka</a>.</li>
-                        </ul>
-                    </article>
-
-                    <article class="experience-card card reveal">
-                        <div class="experience-header">
-                            <div>
-                                <span class="role-type">Employment</span>
-                                <h3>Information Technology Associate</h3>
-                                <div class="experience-company">
-                                    <img src="assets/nexora_labs_logo.jfif" alt="Nexora Labs Logo" class="company-logo">
-                                    <span>Nexora Labs · London, UK (Remote)</span>
-                                </div>
-                            </div>
-                            <span class="mono-tag">Mar – Aug 2026</span>
-                        </div>
-                        <p class="experience-summary">
-                            Built web application features with a remote engineering team, using Next.js, Node.js, and Bun.
-                        </p>
-                        <ul class="editorial-list">
-                            <li>Shipped 2 web application features, including the demo web application for TopDoctors.lk.</li>
-                            <li>Integrated 6 APIs for appointment scheduling and data sync, with pull request reviews on GitHub.</li>
-                        </ul>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- 04 — SYSTEMS & PROJECTS -->
-        <section id="projects" class="section section-tinted">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="section-kicker">03 — Systems &amp; Projects</p>
-                    <h2 class="section-title">Software built to solve real problems.</h2>
-                    <p class="section-intro">Organized into Business &amp; Management Systems, E-commerce &amp; Business Websites, and AI-Powered Applications.</p>
-                </div>
-
-                <!-- Featured Case Study Spotlight -->
-                <article class="featured-case card reveal">
-                    <div class="featured-case-body">
-                        <div class="featured-meta">
-                            <span class="project-badge">Featured Case Study</span>
-                            <span class="mono-tag">ERP · Business Management</span>
-                        </div>
-                        <h3>Malwaththa Motors — Business Management &amp; ERP System</h3>
-                        <p>
-                            An integrated business management system unifying inventory management, sales records, returns and refunds, supplier tracking, employee records, attendance tracking, and commissions/paysheets alongside the public web store.
-                        </p>
-                        <div class="module-pills" aria-label="Documented modules">
-                            <span>Inventory</span>
-                            <span>Sales</span>
-                            <span>Returns &amp; Refunds</span>
-                            <span>Suppliers</span>
-                            <span>Employees</span>
-                            <span>Attendance</span>
-                            <span>Commissions &amp; Paysheets</span>
-                        </div>
-                    </div>
-                    <div class="featured-case-actions">
-                        <button type="button" class="btn btn-primary" data-case-study="malwaththa-motors-erp">Read full case study</button>
-                        <a href="https://malwaththamotors.com" target="_blank" rel="noreferrer" class="btn btn-secondary">Visit live site <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </div>
-                </article>
-
-                <div class="projects-toolbar reveal">
-                    <div class="filter-group" id="filter-group">
-                        <button class="filter-btn active" data-filter="all" type="button">All</button>
-                        <button class="filter-btn" data-filter="business" type="button">Business &amp; Management Systems</button>
-                        <button class="filter-btn" data-filter="ecommerce" type="button">E-commerce &amp; Websites</button>
-                        <button class="filter-btn" data-filter="ai" type="button">AI &amp; ML Applications</button>
-                    </div>
-                    <label class="search-shell" for="project-search">
-                        <i class="fas fa-search" aria-hidden="true"></i>
-                        <input type="search" id="project-search" placeholder="Search systems, modules, or tools">
-                    </label>
-                </div>
-
-                <div class="projects-grid" id="projects-grid"></div>
-                <p class="empty-state hidden" id="empty-state">No projects match that filter.</p>
-            </div>
-        </section>
-
-        <!-- 05 — AI & MACHINE LEARNING -->
-        <section id="ai-ml" class="section">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="section-kicker">04 — AI &amp; Machine Learning</p>
-                    <h2 class="section-title">Exploring intelligent technologies.</h2>
-                    <p class="section-intro">Academic experiments and technical explorations—clearly distinguished from production client systems.</p>
-                </div>
-
-                <div class="focus-grid">
-                    <article class="focus-card card reveal">
-                        <span class="mono-index">Experiment 01 · Platform Concept</span>
-                        <h3>LankaStudy AI</h3>
-                        <p>Exploring AI-assisted educational workflows, localized study support, and structured knowledge retrieval for students.</p>
-                    </article>
-                    <article class="focus-card card reveal">
-                        <span class="mono-index">Experiment 02 · Classification</span>
-                        <h3>Ionosphere Classification Model</h3>
-                        <p>Supervised machine learning experiment classifying radar signal returns using feature preprocessing and evaluation metrics.</p>
-                    </article>
-                    <article class="focus-card card reveal">
-                        <span class="mono-index">Experiment 03 · NLP</span>
-                        <h3>SMS Spam Classification</h3>
-                        <p>Natural Language Processing pipeline using text tokenization, TF-IDF vectorization, and binary classification.</p>
-                    </article>
-                    <article class="focus-card card reveal">
-                        <span class="mono-index">Experiment 04 · Security ML</span>
-                        <h3>Phishing Website Detection AI</h3>
-                        <p>Experimental model analyzing URL and lexical features to identify potential phishing domains.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- 06 — DEVELOPMENT APPROACH (ENGINEERING WITH AI) -->
-        <section id="ai-workflow" class="section section-tinted">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="section-kicker">05 — Development Approach</p>
-                    <h2 class="section-title">Engineering with AI.</h2>
-                    <p class="section-intro">AI supports my engineering process; it does not replace engineering responsibility. Understanding, evaluating, integrating, and validating output remains my job.</p>
-                </div>
-
-                <div class="workflow-layout">
-                    <div class="workflow-steps card reveal">
-                        <h3>7-Step AI-Assisted Workflow</h3>
-                        <ol class="numbered-workflow">
-                            <li><span>01</span><div><strong>Understanding system requirements</strong> — Mapping business rules, user roles, and operational edge cases before writing code.</div></li>
-                            <li><span>02</span><div><strong>Researching technical approaches</strong> — Comparing libraries, database schemas, and architectural trade-offs.</div></li>
-                            <li><span>03</span><div><strong>Planning application architecture</strong> — Defining modules, API contracts, and relational data models.</div></li>
-                            <li><span>04</span><div><strong>AI-assisted coding &amp; debugging</strong> — Accelerating boilerplate, refactoring, and root-cause analysis.</div></li>
-                            <li><span>05</span><div><strong>Reviewing generated code</strong> — Auditing logic, security boundaries, and maintainability line by line.</div></li>
-                            <li><span>06</span><div><strong>Testing &amp; validating functionality</strong> — Verifying workflows against real business scenarios and edge cases.</div></li>
-                            <li><span>07</span><div><strong>Improving final implementation</strong> — Refining UX, performance, and deployment reliability.</div></li>
-                        </ol>
-                    </div>
-
-                    <div class="ai-tools-panel card reveal">
-                        <h3>Confirmed AI Tools</h3>
-                        <p class="panel-sub">Used across research, architecture planning, coding, and debugging.</p>
-                        <div class="tool-pills">
-                            <span>ChatGPT</span>
-                            <span>Gemini</span>
-                            <span>Claude</span>
-                            <span>GitHub Copilot</span>
-                            <span>Grok</span>
-                            <span>DeepSeek</span>
-                        </div>
-                        <div class="workflow-note">
-                            <strong>Engineering Principle</strong>
-                            <p>Every generated snippet is treated as a draft until reviewed, tested against real requirements, and integrated cleanly into the system.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 07 — CREATIVE WORK & TECHNICAL SKILLS ARCHITECTURE -->
-        <section id="creative" class="section">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="section-kicker">06 — Creative Work &amp; Technical Toolkit</p>
-                    <h2 class="section-title">Technology meets creativity.</h2>
-                    <p class="section-intro">Structured capabilities across software engineering, business systems, AI/ML, creative media, and productivity.</p>
-                </div>
-
-                <div class="toolkit-grid">
-                    <article class="toolkit-card card reveal">
-                        <span class="mono-index">01 · Engineering</span>
-                        <h3>Software Engineering</h3>
-                        <p>Web development, full-stack system building, REST APIs, and relational databases.</p>
-                    </article>
-
-                    <article class="toolkit-card card reveal">
-                        <span class="mono-index">02 · Systems</span>
-                        <h3>Business Systems</h3>
-                        <p>ERP modules, inventory tracking, sales management, returns, attendance, and e-commerce workflows.</p>
-                    </article>
-
-                    <article class="toolkit-card card reveal">
-                        <span class="mono-index">03 · Intelligence</span>
-                        <h3>AI &amp; Machine Learning</h3>
-                        <p>Python, machine learning fundamentals, deep learning fundamentals, and NLP experiments.</p>
-                    </article>
-
-                    <article class="toolkit-card card reveal">
-                        <span class="mono-index">04 · Workflow</span>
-                        <h3>AI-Assisted Development</h3>
-                        <p>ChatGPT, Gemini, Claude, GitHub Copilot, Grok, and DeepSeek integrated into engineering workflows.</p>
-                    </article>
-
-                    <article class="toolkit-card card reveal">
-                        <span class="mono-index">05 · Creative Media</span>
-                        <h3>Adobe Creative Suite</h3>
-                        <div class="tool-pills">
-                            <span>Photoshop</span>
-                            <span>Illustrator</span>
-                            <span>Premiere Pro</span>
-                            <span>Lightroom</span>
-                        </div>
-                        <p>Graphic design, photo editing and retouching, and video editing for digital media.</p>
-                    </article>
-
-                    <article class="toolkit-card card reveal">
-                        <span class="mono-index">06 · Productivity</span>
-                        <h3>Office &amp; Collaboration</h3>
-                        <div class="tool-pills">
-                            <span>Word</span>
-                            <span>Excel</span>
-                            <span>PowerPoint</span>
-                            <span>Outlook</span>
-                            <span>Teams</span>
-                            <span>Access</span>
-                        </div>
-                        <p>Google Workspace, technical documentation, presentations, and structured reporting.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- 08 — LEADERSHIP -->
-        <section id="leadership" class="section section-tinted">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="section-kicker">07 — Leadership</p>
-                    <h2 class="section-title">Beyond the screen.</h2>
-                </div>
-
-                <blockquote class="editorial-quote card reveal">
-                    <p>"Engineering builds technical capability. Leadership builds the ability to work with people, take responsibility, and deliver under challenging conditions."</p>
-                </blockquote>
-
-                <div class="leadership-grid">
-                    <article class="leadership-card card reveal">
-                        <div class="leadership-meta">
-                            <span class="mono-index">01 — Scouting</span>
-                            <span class="mono-tag">2013 – 2026</span>
-                        </div>
-                        <h3>President's Scout Award</h3>
-                        <ul class="editorial-list">
-                            <li>39th Kandy St. Sylvester's College Scout Group.</li>
-                            <li>Recipient of the President's Scout Award, a significant national scouting achievement.</li>
-                            <li>Progression through Cub Scouting, Scouting, and Rover Scouting.</li>
-                            <li>Current role: Rover Scout.</li>
-                        </ul>
-                    </article>
-
-                    <article class="leadership-card card reveal">
-                        <div class="leadership-meta">
-                            <span class="mono-index">02 — Army Cadeting</span>
-                            <span class="mono-tag">2nd Battalion</span>
-                        </div>
-                        <h3>Army Cadet Platoon</h3>
-                        <ul class="editorial-list">
-                            <li>Junior Army Cadet Platoon.</li>
-                            <li>Senior Army Cadet Platoon.</li>
-                            <li>2nd Battalion training and school-level cadet activities.</li>
-                        </ul>
-                    </article>
-
-                    <article class="leadership-card card reveal">
-                        <div class="leadership-meta">
-                            <span class="mono-index">03 — Competitive Camps</span>
-                            <span class="mono-tag">Platoon Wins</span>
-                        </div>
-                        <h3>Hermenloos Challenge Trophy</h3>
-                        <ul class="editorial-list">
-                            <li>Participated in Hermenloos Challenge Trophy camps.</li>
-                            <li>Achieved multiple wins through cadet platoon participation.</li>
-                        </ul>
-                    </article>
-
-                    <article class="leadership-card card reveal">
-                        <div class="leadership-meta">
-                            <span class="mono-index">04 — Competencies</span>
-                            <span class="mono-tag">Soft Skills</span>
-                        </div>
-                        <h3>Core Leadership Competencies</h3>
-                        <div class="tool-pills">
-                            <span>Leadership</span>
-                            <span>Teamwork</span>
-                            <span>Discipline</span>
-                            <span>Resilience</span>
-                            <span>Communication</span>
-                            <span>Adaptability</span>
-                            <span>Decision-making</span>
-                            <span>Responsibility</span>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- 09 — EDUCATION & CONTACT -->
-        <section id="education" class="section">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="section-kicker">08 — Education</p>
-                    <h2 class="section-title">Academic background.</h2>
-                </div>
-
-                <div class="experience-grid">
-                    <article class="experience-card card reveal">
-                        <div class="experience-header">
-                            <div>
-                                <span class="role-type">Undergraduate Degree</span>
-                                <h3>BSc (Hons) in Information Technology</h3>
-                                <div class="experience-company">
-                                    <img src="assets/SLIIT.png" alt="SLIIT Logo" class="company-logo">
-                                    <span>Sri Lanka Institute of Information Technology (SLIIT)</span>
-                                </div>
-                            </div>
-                            <span class="mono-tag">AI &amp; ML</span>
-                        </div>
-                        <ul class="editorial-list">
-                            <li>Specializing in Artificial Intelligence and Machine Learning.</li>
-                            <li>Coursework in software engineering, data structures, algorithms, and database management.</li>
-                        </ul>
-                    </article>
-
-                    <article class="experience-card card reveal">
-                        <div class="experience-header">
-                            <div>
-                                <span class="role-type">Schooling</span>
-                                <h3>Physical Science &amp; Mathematics</h3>
-                                <div class="experience-company">
-                                    <img src="assets/SSCK.jfif" alt="St. Sylvester's College Logo" class="company-logo">
-                                    <span>St. Sylvester's College, Kandy</span>
-                                </div>
-                            </div>
-                            <span class="mono-tag">2011 – 2024</span>
-                        </div>
-                        <ul class="editorial-list">
-                            <li>Completed primary and secondary education in Kandy, Sri Lanka.</li>
-                            <li>Active member of school IT societies, 39th Kandy Scout Group, and Army Cadet Platoon.</li>
-                        </ul>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="section section-tinted">
-            <div class="container contact-grid">
-                <div class="contact-copy reveal">
-                    <p class="section-kicker">09 — Contact</p>
-                    <h2 class="section-title">Let's connect.</h2>
-                    <p class="section-intro">
-                        Open for software engineering opportunities, AI &amp; ML collaborations, and custom business system projects.
-                    </p>
-                    <div class="contact-cards">
-                        <button class="contact-card card" id="copy-email" type="button" data-email="randikasl1234@gmail.com">
-                            <i class="fas fa-envelope" aria-hidden="true"></i>
-                            <div>
-                                <small>Direct Email (Click to copy)</small>
-                                <strong>randikasl1234@gmail.com</strong>
-                            </div>
-                        </button>
-                        <a class="contact-card card" href="https://linkedin.com/in/randikanawarathne" target="_blank" rel="noreferrer">
-                            <i class="fab fa-linkedin" aria-hidden="true"></i>
-                            <div>
-                                <small>LinkedIn</small>
-                                <strong>linkedin.com/in/randikanawarathne</strong>
-                            </div>
-                        </a>
-                        <a class="contact-card card" href="https://github.com/randikanawarathne" target="_blank" rel="noreferrer">
-                            <i class="fab fa-github" aria-hidden="true"></i>
-                            <div>
-                                <small>GitHub</small>
-                                <strong>github.com/randikanawarathne</strong>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-
-                <form action="https://formspree.io/f/mjgyogba" method="POST" class="contact-form card reveal" id="contact-form" novalidate>
-                    <div class="form-group">
-                        <label for="name">Full name</label>
-                        <input type="text" id="name" name="name" placeholder="Your name" required>
-                        <small class="field-error"></small>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email address</label>
-                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
-                        <small class="field-error"></small>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Share details about a role, system, or collaboration" required></textarea>
-                        <small class="field-error"></small>
-                    </div>
-                    <button type="submit" class="btn btn-primary" id="submit-btn">Send message</button>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <!-- Standard Case Study Modal -->
-    <div class="modal-backdrop hidden" id="case-study-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-dialog card">
-            <div class="modal-header">
-                <div>
-                    <span class="project-badge" id="modal-badge">Case Study</span>
-                    <h2 id="modal-title">System Title</h2>
-                </div>
-                <button type="button" class="modal-close" id="modal-close" aria-label="Close case study">
-                    <i class="fas fa-times" aria-hidden="true"></i>
-                </button>
-            </div>
-            <div class="modal-body" id="modal-body"></div>
-        </div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="brand-full">Randika Nawarathne</span><span class="brand-short" aria-hidden="true">RN</span></a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button type="button" class="icon-btn" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
     </div>
+  </header>
 
-    <footer class="site-footer">
-        <div class="container footer-shell">
-            <p>&copy; <span id="current-year">2026</span> Randika Nawarathne. All rights reserved.</p>
-            <div class="social-links">
-                <a href="https://linkedin.com/in/randikanawarathne" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/randikanawarathne" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="mailto:randikasl1234@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-            </div>
+  <main id="main">
+    <section class="hero" id="top" data-scene>
+      <div class="wrap">
+        <div class="hero-copy">
+          <h1>I take software from first requirement to daily use</h1>
+          <p class="lead">I'm Randika, a full stack developer and AI student. I built a business system alone that its team uses every day, shipped features with a remote UK company, and publish test results for my machine learning work.</p>
+          <div class="actions">
+            <a class="btn" href="#work">See my work</a>
+            <a class="btn btn-quiet" href="assets/Randika_Nawarathne_CV.pdf" download>Download CV (PDF)</a>
+          </div>
+          <p class="hero-meta">Kandy, Sri Lanka. Open to associate software engineering roles and AI/ML internships</p>
         </div>
-    </footer>
+        <div class="scene">
+          <div class="scene-body" data-scene-body>
+            <img class="plane plane-back" src="assets/hero-back.png" width="836" height="768" alt="">
+            <img class="plane plane-figure" src="assets/hero-figure.png" width="836" height="768" alt="Halftone portrait of Randika Nawarathne in glasses and a dark shirt">
+            <ul class="proofs" aria-label="Selected projects">
+              <li class="st-box"><button type="button" command="show-modal" commandfor="case-malwaththa"><b>Malwaththa Motors ERP</b> <span>In daily use</span></button></li>
+              <li class="st-box"><button type="button" command="show-modal" commandfor="case-topdoctors"><b>TopDoctors.lk demo</b> <span>6 APIs, UK team</span></button></li>
+              <li class="st-box"><a href="https://ai-intelligence-document-analyzer-a.vercel.app/" target="_blank" rel="noopener"><b>AIDA document Q&amp;A</b> <span>Try it live</span><span class="sr"> (opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-    <div class="toast" id="toast" aria-live="polite"></div>
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="work-head">
+          <h2>Client systems, team projects and AI experiments</h2>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="business" aria-pressed="false">Business systems</button>
+            <button type="button" data-filter="web" aria-pressed="false">Websites</button>
+            <button type="button" data-filter="ai" aria-pressed="false">AI experiments</button>
+          </div>
+          <p class="sr" role="status" id="filter-status"></p>
+        </div>
+        <ul class="cards">
+          <li class="card card-featured" data-category="business web">
+            <div>
+              <img class="thumb" src="assets/projects/malwaththa.webp" width="720" height="446" loading="lazy" alt="Malwaththa Motors ERP home screen">
+              <p class="card-top"><span>Business system</span> <span>In daily use, 2025 to 2026</span></p>
+              <h3>Malwaththa Motors ERP</h3>
+              <p class="card-line">The ERP and public web store for a Japanese spare parts shop, built around its daily work</p>
+              <p class="modules">It covers inventory, sales, returns and refunds, suppliers, employees, attendance, commissions and paysheets.</p>
+              <div class="actions">
+              <button type="button" class="btn" command="show-modal" commandfor="case-malwaththa">Read case study<span class="sr">: Malwaththa Motors ERP</span></button>
+              <a class="btn btn-quiet" href="https://malwaththamotors.com" target="_blank" rel="noopener">Visit site<span class="sr"> for Malwaththa Motors ERP (opens in a new tab)</span></a>
+              </div>
+            </div>
+            <div class="demo">
+  <div class="st-root" data-st-root>
+    <div class="st-stage" data-scene>
+      <div class="st-stack" data-scene-body>
+        <div class="st-shadow" aria-hidden="true"></div>
+        <div class="st-slab st-box st-counter" role="group" aria-label="Top layer, Counter">
+          <div class="st-head"><b>Counter</b> <span>Bin B-14</span></div>
+          <dl>
+            <div class="st-part"><dt>Brake pad set, front</dt><dd>Rs 8,500</dd></div>
+            <div><dt>Quantity</dt><dd>1</dd></div>
+            <div data-st="invoice"><dt>Invoice</dt><dd>not written</dd></div>
+          </dl>
+        </div>
+        <div class="st-slab st-box st-api" role="group" aria-label="Middle layer, API">
+          <div class="st-head"><b>API</b> <span>one transaction</span></div>
+          <dl>
+            <div data-st="check"><dt>Check stock</dt><dd>1 or more</dd></div>
+            <div data-st="write"><dt>Write invoice</dt><dd>next number</dd></div>
+            <div data-st="pay"><dt>Add commission</dt><dd>2%</dd></div>
+          </dl>
+        </div>
+        <div class="st-slab st-box st-db" role="group" aria-label="Bottom layer, PostgreSQL">
+          <div class="st-head"><b>PostgreSQL</b> <span>3 tables</span></div>
+          <dl>
+            <div data-st="stock"><dt>stock</dt><dd>12 on hand</dd></div>
+            <div data-st="invoices"><dt>invoices</dt><dd>none today</dd></div>
+            <div data-st="commissions"><dt>commissions</dt><dd>Rs 0</dd></div>
+          </dl>
+        </div>
+        <div class="st-rail" aria-hidden="true"></div>
+        <div class="st-mark st-box" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="st-note">One sale, three layers. The part, price and commission are sample data</p>
+    <div class="st-controls">
+      <button type="button" class="st-btn" data-st-act="sell">Sell one</button>
+      <button type="button" class="st-btn st-btn-quiet" data-st-act="return" aria-disabled="true">Return it</button>
+      <div class="st-status" role="status">Sell the part and follow it down.</div>
+    </div>
+  </div>
+            </div>
+          </li>
+          <li class="card" data-category="business web" data-tilt>
+            <img class="thumb" src="assets/projects/fit.webp" width="720" height="446" loading="lazy" alt="Fit Auto Parts home screen">
+            <p class="card-top"><span>Website</span> <span>2025 to 2026</span></p>
+            <h3>Fit Auto Parts</h3>
+            <p class="card-line">An online catalogue for a Japanese spare parts shop, with WhatsApp enquiries on every part</p>
+            <dl class="ledger">
+              <div><dt>Status</dt><dd>Live</dd></div>
+              <div><dt>Stack</dt><dd>Next.js, React, Supabase, PostgreSQL</dd></div>
+            </dl>
+            <div class="actions">
+              <button type="button" class="link" command="show-modal" commandfor="case-fit">Read case study<span class="sr">: Fit Auto Parts</span></button>
+              <a class="link" href="https://www.fitautopart.com" target="_blank" rel="noopener">Visit site<span class="sr"> for Fit Auto Parts (opens in a new tab)</span></a>
+            </div>
+          </li>
+          <li class="card" data-category="web" data-tilt>
+            <img class="thumb" src="assets/projects/topdoctors.webp" width="720" height="446" loading="lazy" alt="TopDoctors.lk home screen">
+            <p class="card-top"><span>Nexora Labs</span> <span>2026</span></p>
+            <h3>TopDoctors.lk</h3>
+            <p class="card-line">A demo web app for TopDoctors.lk, shipped with a remote team at Nexora Labs</p>
+            <dl class="ledger">
+              <div><dt>Status</dt><dd>Demo</dd></div>
+              <div><dt>Stack</dt><dd>Next.js, Node.js, Bun</dd></div>
+            </dl>
+            <div class="actions">
+              <button type="button" class="link" command="show-modal" commandfor="case-topdoctors">Read case study<span class="sr">: TopDoctors.lk</span></button>
+              <a class="link" href="https://dev.topdoctors.lk/" target="_blank" rel="noopener">Open the demo<span class="sr"> for TopDoctors.lk (opens in a new tab)</span></a>
+            </div>
+          </li>
+          <li class="card" data-category="web" data-tilt>
+            <img class="thumb" src="assets/projects/dasa.webp" width="720" height="446" loading="lazy" alt="Dasa Garage home screen">
+            <p class="card-top"><span>Website</span> <span>2025 to 2026</span></p>
+            <h3>Dasa Garage</h3>
+            <p class="card-line">A website for a vehicle garage that sets out its services and takes booking enquiries</p>
+            <dl class="ledger">
+              <div><dt>Status</dt><dd>Ongoing</dd></div>
+              <div><dt>Stack</dt><dd>React, Vite</dd></div>
+            </dl>
+            <div class="actions">
+              <button type="button" class="link" command="show-modal" commandfor="case-dasa">Read case study<span class="sr">: Dasa Garage</span></button>
+              <a class="link" href="https://dasa-garage.vercel.app" target="_blank" rel="noopener">Visit site<span class="sr"> for Dasa Garage (opens in a new tab)</span></a>
+            </div>
+          </li>
+          <li class="card" data-category="web" data-tilt>
+            <img class="thumb" src="assets/projects/lunexflow.webp" width="720" height="446" loading="lazy" alt="LunexFlow home screen">
+            <p class="card-top"><span>Website</span> <span>2026</span></p>
+            <h3>LunexFlow</h3>
+            <p class="card-line">A studio site for spare parts, garage and WhatsApp bot software, with demos to try first</p>
+            <dl class="ledger">
+              <div><dt>Status</dt><dd>Live</dd></div>
+              <div><dt>Stack</dt><dd>Next.js, React, Supabase</dd></div>
+            </dl>
+            <div class="actions">
+              <button type="button" class="link" command="show-modal" commandfor="case-lunexflow">Read case study<span class="sr">: LunexFlow</span></button>
+              <a class="link" href="https://lunexflow.com" target="_blank" rel="noopener">Visit site<span class="sr"> for LunexFlow (opens in a new tab)</span></a>
+            </div>
+          </li>
+          <li class="card" data-category="web" data-tilt>
+            <img class="thumb" src="assets/projects/highland.webp" width="720" height="446" loading="lazy" alt="Highland Rovers home screen">
+            <p class="card-top"><span>Website</span> <span>2025 to 2026</span></p>
+            <h3>Highland Rovers</h3>
+            <p class="card-line">A badge and syllabus guide for the 235th Kandy Highland Rover Crew, with a member portal</p>
+            <dl class="ledger">
+              <div><dt>Status</dt><dd>Live</dd></div>
+              <div><dt>Stack</dt><dd>React, Vite, Supabase</dd></div>
+            </dl>
+            <div class="actions">
+              <button type="button" class="link" command="show-modal" commandfor="case-highland">Read case study<span class="sr">: Highland Rovers</span></button>
+              <a class="link" href="https://www.highlandrovers.online" target="_blank" rel="noopener">Visit site<span class="sr"> for Highland Rovers (opens in a new tab)</span></a>
+            </div>
+          </li>
+          <li class="card" data-category="web" data-tilt>
+            <img class="thumb" src="assets/projects/humanity.webp" width="720" height="446" loading="lazy" alt="Humanity Lanka home screen">
+            <p class="card-top"><span>Website</span> <span>2025 to 2026</span></p>
+            <h3>Humanity Lanka</h3>
+            <p class="card-line">A website for a registered NGO offering counselling, youth mentorship and outbound training</p>
+            <dl class="ledger">
+              <div><dt>Status</dt><dd>Live</dd></div>
+              <div><dt>Stack</dt><dd>React, Vite</dd></div>
+            </dl>
+            <div class="actions">
+              <button type="button" class="link" command="show-modal" commandfor="case-humanity">Read case study<span class="sr">: Humanity Lanka</span></button>
+              <a class="link" href="https://humanitylanka.com" target="_blank" rel="noopener">Visit site<span class="sr"> for Humanity Lanka (opens in a new tab)</span></a>
+            </div>
+          </li>
+          <li class="card" data-category="ai" data-tilt>
+            <img class="thumb" src="assets/projects/aida.webp" width="720" height="446" loading="lazy" alt="AIDA document Q&amp;A home screen">
+            <p class="card-top"><span>AI experiment</span> <span>2026</span></p>
+            <h3>AIDA document Q&amp;A</h3>
+            <p class="card-line">Upload documents, ask a question, and get an answer that cites the passages it came from</p>
+            <dl class="ledger">
+              <div><dt>Status</dt><dd>Live demo</dd></div>
+              <div><dt>Stack</dt><dd>Python, FastAPI, JavaScript</dd></div>
+            </dl>
+            <div class="actions">
+              <a class="link" href="https://ai-intelligence-document-analyzer-a.vercel.app/" target="_blank" rel="noopener">Try the demo<span class="sr"> for AIDA document Q&amp;A (opens in a new tab)</span></a>
+              <a class="link" href="https://github.com/randikanawarathne/AI-Intelligence-Document-Analyzer-AIDA-" target="_blank" rel="noopener">View code<span class="sr"> for AIDA document Q&amp;A (opens in a new tab)</span></a>
+            </div>
+          </li>
+          <li class="card" data-category="ai" data-tilt>
+            <dl class="thumb panel"><div><dt>spam messages caught</dt><dd>106 of 120</dd></div><div><dt>real messages wrongly flagged</dt><dd>2 of 900</dd></div></dl>
+            <p class="card-top"><span>AI experiment</span> <span>2026</span></p>
+            <h3>Spam message classifier</h3>
+            <p class="card-line">98% precision and 88% recall for spam on 1,020 held-out messages. It still misses about 1 in 8</p>
+            <dl class="ledger">
+              <div><dt>Status</dt><dd>Code public</dd></div>
+              <div><dt>Stack</dt><dd>Python, scikit-learn, pandas</dd></div>
+            </dl>
+            <div class="actions">
+              <a class="link" href="https://github.com/randikanawarathne/Spam-Email-Classifier" target="_blank" rel="noopener">View code<span class="sr"> for Spam message classifier (opens in a new tab)</span></a>
+            </div>
+          </li>
+          <li class="card" data-category="ai" data-tilt>
+            <img class="thumb" src="assets/projects/lankastudy.webp" width="720" height="446" loading="lazy" alt="LankaStudy AI home screen">
+            <p class="card-top"><span>AI experiment</span> <span>2025 to 2026</span></p>
+            <h3>LankaStudy AI</h3>
+            <p class="card-line">A study assistant for Sri Lankan students that answers questions using a large language model</p>
+            <dl class="ledger">
+              <div><dt>Status</dt><dd>Sign-in offline</dd></div>
+              <div><dt>Stack</dt><dd>React, Groq, Supabase</dd></div>
+            </dl>
+            <div class="actions">
+              <button type="button" class="link" command="show-modal" commandfor="case-lankastudy">Read case study<span class="sr">: LankaStudy AI</span></button>
+              <a class="link" href="https://lankastudy-ai.vercel.app" target="_blank" rel="noopener">Visit site<span class="sr"> for LankaStudy AI (opens in a new tab)</span></a>
+            </div>
+          </li>
+          <li class="card" data-category="ai" data-tilt>
+            <dl class="thumb panel"><div><dt>features read from each URL</dt><dd>20</dd></div><div><dt>claims about real-world accuracy yet</dt><dd>0</dd></div></dl>
+            <p class="card-top"><span>AI experiment</span> <span>2026</span></p>
+            <h3>Phishing URL detector</h3>
+            <p class="card-line">Classifies a URL from its text. A learning project trained on generated data, unsafe for real use</p>
+            <dl class="ledger">
+              <div><dt>Status</dt><dd>Code public</dd></div>
+              <div><dt>Stack</dt><dd>Python, scikit-learn, FastAPI</dd></div>
+            </dl>
+            <div class="actions">
+              <a class="link" href="https://github.com/randikanawarathne/phishing_website_detection_ai" target="_blank" rel="noopener">View code<span class="sr"> for Phishing URL detector (opens in a new tab)</span></a>
+            </div>
+          </li>
+          <li class="card" data-category="ai" data-tilt>
+            <dl class="thumb panel"><div><dt>test signals classified correctly</dt><dd>66 of 70</dd></div><div><dt>in cross-validation, against 86.6% for logistic regression</dt><dd>93.8%</dd></div></dl>
+            <p class="card-top"><span>AI experiment</span> <span>2026</span></p>
+            <h3>Ionosphere signal classifier</h3>
+            <p class="card-line">A small neural network that sorts radar signals into two groups from 34 input features</p>
+            <dl class="ledger">
+              <div><dt>Status</dt><dd>Code public</dd></div>
+              <div><dt>Stack</dt><dd>Python, TensorFlow, Keras</dd></div>
+            </dl>
+            <div class="actions">
+              <a class="link" href="https://colab.research.google.com/github/randikanawarathne/ionosphere-signal-classifier/blob/main/ionosphere.ipynb" target="_blank" rel="noopener">Run in Colab<span class="sr"> for Ionosphere signal classifier (opens in a new tab)</span></a>
+              <a class="link" href="https://github.com/randikanawarathne/ionosphere-signal-classifier" target="_blank" rel="noopener">View code<span class="sr"> for Ionosphere signal classifier (opens in a new tab)</span></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
+    <section class="section principle" id="how-i-work">
+      <div class="wrap">
+        <h2>AI writes drafts and I sign off</h2>
+        <p>I treat AI-generated code like a pull request from someone who has never met the customer. I read it line by line and test it against the business rule before it goes in. I am responsible for whatever ships.</p>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap split">
+        <h2>Freelance client work and a remote UK team</h2>
+        <ol class="jobs">
+          <li>
+            <p class="when">Mar to Aug 2026</p>
+            <div>
+              <h3>Information Technology Associate, Nexora Labs, UK (remote)</h3>
+              <p>I shipped 2 web app features with Next.js, Node.js and Bun, including the TopDoctors.lk demo. For that demo I integrated 6 APIs for appointment scheduling and data sync. Code was reviewed through GitHub pull requests.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">Jun 2025 to May 2026</p>
+            <div>
+              <h3>Full stack engineer, freelance</h3>
+              <p>I built the Malwaththa Motors ERP and web store, then built and launched fitautopart.com. I worked from requirements through to deployment.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="certifications">
+      <div class="wrap split">
+        <div>
+          <h2>Certificates in AI, cloud and product</h2>
+          <p>Each name links to the issuer, so you can check it.</p>
+        </div>
+        <dl class="ledger certs">
+          <div><dt><a href="https://code.sliit.org/certificates/z7umjmjujk" target="_blank" rel="noopener">AI/ML Engineer, Stage 1<span class="sr"> credential (opens in a new tab)</span></a><small>SLIIT</small></dt><dd>Nov 2026</dd></div>
+          <div><dt><a href="https://open.uom.lk/verify" target="_blank" rel="noopener">Python for Beginners<span class="sr"> credential (opens in a new tab)</span></a><small>University of Moratuwa. Credential ID AvY3DoehUY</small></dt><dd>Nov 2026</dd></div>
+          <div><dt><a href="https://verify.skilljar.com/c/wuiie2cc247d" target="_blank" rel="noopener">Claude Code in Action<span class="sr"> credential (opens in a new tab)</span></a><small>Anthropic</small></dt><dd>Mar 2026</dd></div>
+          <div><dt><a href="https://verify.skilljar.com/c/zwbd5pvxjnw8" target="_blank" rel="noopener">Introduction to Agent Skills<span class="sr"> credential (opens in a new tab)</span></a><small>Anthropic</small></dt><dd>Mar 2026</dd></div>
+          <div><dt><a href="https://www.skills.google/public_profiles/0a78aa3d-7ddc-4920-ae20-75f2687fc494/badges/22708285" target="_blank" rel="noopener">Prompt Engineering<span class="sr"> credential (opens in a new tab)</span></a><small>Google Cloud Skills Boost</small></dt><dd>Mar 2026</dd></div>
+          <div><dt><a href="https://www.credly.com/badges/9a7ea13d-29d5-46a2-bf13-e866feac8bb5" target="_blank" rel="noopener">Product Management Basics<span class="sr"> credential (opens in a new tab)</span></a><small>Pendo.io</small></dt><dd>Feb 2026</dd></div>
+          <div><dt><a href="https://www.credly.com/badges/66cbfd98-eae3-4e87-b556-103534c96934" target="_blank" rel="noopener">Cloud DevOps<span class="sr"> credential (opens in a new tab)</span></a><small>Intel</small></dt><dd>Jan 2026</dd></div>
+          <div><dt><a href="https://www.credly.com/badges/db1b168d-d7e3-497b-89c9-d868ab37dd9d" target="_blank" rel="noopener">IBM MQ Developer<span class="sr"> credential (opens in a new tab)</span></a><small>IBM</small></dt><dd>Jan 2026</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about">
+        <img src="assets/portrait.webp" width="640" height="800" loading="lazy" alt="Randika Nawarathne on a garden path at sunset">
+        <div>
+          <h2>I learn the business before I write the code</h2>
+          <p>I'm Randika, an AI &amp; ML undergraduate at SLIIT, based in Kandy. I start with how people do the work today, then design the data and the screens around it. On the machine learning side I care about honest tests, and I write down where a model fails.</p>
+          <h3>Education</h3>
+          <dl class="ledger">
+            <div><dt>BSc (Hons) in Information Technology, Artificial Intelligence, SLIIT</dt><dd>2026 to 2030</dd></div>
+            <div><dt>A/L Physical Sciences, St. Sylvester's College, Kandy</dt><dd>2024</dd></div>
+          </dl>
+          <h3>Leadership</h3>
+          <dl class="ledger">
+            <div><dt>President's Scout Award</dt><dd>National award</dd></div>
+            <div><dt>Rover Scout, 235th Highland Rover Crew</dt><dd>Current</dd></div>
+            <div><dt>Army cadet, junior and senior platoons</dt><dd>Former</dd></div>
+          </dl>
+          <h3>Toolkit</h3>
+          <p>Python, scikit-learn, TensorFlow, FastAPI, React, Next.js, Node.js, TypeScript, PostgreSQL, Supabase, Git. Photoshop, Illustrator and Premiere Pro when a project needs them.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap split">
+        <div>
+          <h2>Tell me what your team still does by hand</h2>
+          <p>Hiring, or have a system that needs building? Send me a few lines and I will reply by email.</p>
+          <p class="email"><a class="link" href="mailto:randikasl1234@gmail.com">randikasl1234@gmail.com</a></p>
+          <div class="actions">
+            <button type="button" class="btn btn-quiet" id="copy-email">Copy email address</button>
+            <a class="link" href="https://linkedin.com/in/randikanawarathne" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a>
+            <a class="link" href="https://github.com/randikanawarathne" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in a new tab)</span></a>
+          </div>
+          <p class="note" role="status" id="copy-status"></p>
+        </div>
+        <form class="contact-form" id="contact-form" action="https://formspree.io/f/mjgyogba" method="post">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" required>
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required aria-describedby="message-hint"></textarea>
+          <p class="note" id="message-hint">What you are building, and where you need help</p>
+          <button class="btn">Send message</button>
+          <p class="note" role="status" id="form-status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">© 2026 Randika Nawarathne</footer>
+
+    <dialog class="case" id="case-malwaththa" aria-labelledby="case-malwaththa-title">
+      <div class="case-head">
+        <div>
+          <h2 id="case-malwaththa-title">Malwaththa Motors ERP</h2>
+          <p>In daily use, 2025 to 2026</p>
+        </div>
+        <form method="dialog"><button class="icon-btn" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+      </div>
+      <dl class="case-rows">
+        <div><dt>My role</dt><dd>Sole developer, freelance: requirements, database schema, frontend, API and deployment</dd></div>
+        <div><dt>Problem</dt><dd>Stock, sales, supplier, attendance and commission records were kept in separate manual workflows. Matching them up was slow, and errors reached the reports.</dd></div>
+        <div><dt>Architecture</dt><dd>Staff run the shop from a private web app, and every sale or return goes through an API before it reaches the database. Customers use a public Next.js web store, where they browse parts, check an order or ask about a part on WhatsApp.</dd></div>
+        <div><dt>Hard part</dt><dd>A return has to undo more than the sale. Stock, the refund and the employee&#x27;s commission all have to agree afterwards, so the rules sit in database constraints and server-side checks.</dd></div>
+        <div><dt>Tech stack</dt><dd>React, Next.js, Node.js, Express, PostgreSQL, Supabase</dd></div>
+        <div><dt>Business impact</dt><dd>One system replaces separate manual records for stock, sales and staff pay. The shop&#x27;s catalogue is also public, with stock status shown on each part.</dd></div>
+      </dl>
+      <a class="btn" href="https://malwaththamotors.com" target="_blank" rel="noopener">Visit site<span class="sr"> for Malwaththa Motors ERP (opens in a new tab)</span></a>
+    </dialog>
+    <dialog class="case" id="case-fit" aria-labelledby="case-fit-title">
+      <div class="case-head">
+        <div>
+          <h2 id="case-fit-title">Fit Auto Parts</h2>
+          <p>Live, 2025 to 2026</p>
+        </div>
+        <form method="dialog"><button class="icon-btn" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+      </div>
+      <dl class="case-rows">
+        <div><dt>My role</dt><dd>Freelance full stack engineer. I built and launched it</dd></div>
+        <div><dt>Problem</dt><dd>A spare parts shop carries a long list of similar items. Finding the right one by hand is slow, and so is checking whether it is in stock.</dd></div>
+        <div><dt>Architecture</dt><dd>A Next.js storefront reads parts from a Supabase (PostgreSQL) database. Customers filter by category, manufacturer and condition, then use a cart, order tracking or WhatsApp.</dd></div>
+        <div><dt>Tech stack</dt><dd>Next.js, React, Supabase, PostgreSQL</dd></div>
+        <div><dt>Business impact</dt><dd>Customers can check a part and its stock status before they call. Enquiries arrive with the part already identified.</dd></div>
+      </dl>
+      <a class="btn" href="https://www.fitautopart.com" target="_blank" rel="noopener">Visit site<span class="sr"> for Fit Auto Parts (opens in a new tab)</span></a>
+    </dialog>
+    <dialog class="case" id="case-topdoctors" aria-labelledby="case-topdoctors-title">
+      <div class="case-head">
+        <div>
+          <h2 id="case-topdoctors-title">TopDoctors.lk</h2>
+          <p>Demo, 2026</p>
+        </div>
+        <form method="dialog"><button class="icon-btn" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+      </div>
+      <dl class="case-rows">
+        <div><dt>My role</dt><dd>Information Technology Associate at Nexora Labs, UK (remote)</dd></div>
+        <div><dt>Problem</dt><dd>Appointment booking only works when schedules stay in step across several services.</dd></div>
+        <div><dt>Architecture</dt><dd>A Next.js web app with Node.js and Bun. I integrated 6 APIs into it for appointment scheduling and data sync.</dd></div>
+        <div><dt>Tech stack</dt><dd>Next.js, Node.js, Bun</dd></div>
+        <div><dt>Business impact</dt><dd>This is a demo, so I claim no business results for it. It was one of 2 web app features I shipped at Nexora Labs, with pull request reviews on GitHub.</dd></div>
+      </dl>
+      <a class="btn" href="https://dev.topdoctors.lk/" target="_blank" rel="noopener">Open the demo<span class="sr"> for TopDoctors.lk (opens in a new tab)</span></a>
+    </dialog>
+    <dialog class="case" id="case-dasa" aria-labelledby="case-dasa-title">
+      <div class="case-head">
+        <div>
+          <h2 id="case-dasa-title">Dasa Garage</h2>
+          <p>Ongoing, 2025 to 2026</p>
+        </div>
+        <form method="dialog"><button class="icon-btn" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+      </div>
+      <dl class="case-rows">
+        <div><dt>My role</dt><dd>Developer</dd></div>
+        <div><dt>Problem</dt><dd>Vehicle owners need a clear way to see what the garage does and ask for a booking.</dd></div>
+        <div><dt>Architecture</dt><dd>A React site built with Vite. It lists the services and gives customers a way to send a booking enquiry.</dd></div>
+        <div><dt>Tech stack</dt><dd>React, Vite</dd></div>
+        <div><dt>Business impact</dt><dd>Customers can check the services and ask for a booking from one place.</dd></div>
+      </dl>
+      <a class="btn" href="https://dasa-garage.vercel.app" target="_blank" rel="noopener">Visit site<span class="sr"> for Dasa Garage (opens in a new tab)</span></a>
+    </dialog>
+    <dialog class="case" id="case-lunexflow" aria-labelledby="case-lunexflow-title">
+      <div class="case-head">
+        <div>
+          <h2 id="case-lunexflow-title">LunexFlow</h2>
+          <p>Live, 2026</p>
+        </div>
+        <form method="dialog"><button class="icon-btn" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+      </div>
+      <dl class="case-rows">
+        <div><dt>My role</dt><dd>Developer</dd></div>
+        <div><dt>Problem</dt><dd>Shop and garage owners find it hard to judge custom software from a sales call. They need to see it working and know the starting price.</dd></div>
+        <div><dt>Architecture</dt><dd>A Next.js site in Sinhala and English, with a read-only parts and garage workspace and a WhatsApp enquiry simulator. Enquiries and site settings are stored in Supabase.</dd></div>
+        <div><dt>Tech stack</dt><dd>Next.js, React, Supabase</dd></div>
+        <div><dt>Business impact</dt><dd>A visitor can try a sample system and see starting prices before getting in touch.</dd></div>
+      </dl>
+      <a class="btn" href="https://lunexflow.com" target="_blank" rel="noopener">Visit site<span class="sr"> for LunexFlow (opens in a new tab)</span></a>
+    </dialog>
+    <dialog class="case" id="case-highland" aria-labelledby="case-highland-title">
+      <div class="case-head">
+        <div>
+          <h2 id="case-highland-title">Highland Rovers</h2>
+          <p>Live, 2025 to 2026</p>
+        </div>
+        <form method="dialog"><button class="icon-btn" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+      </div>
+      <dl class="case-rows">
+        <div><dt>My role</dt><dd>Developer, and a Rover Scout in the crew</dd></div>
+        <div><dt>Problem</dt><dd>Rover Scouts need to know what each badge and proficiency star asks of them, in a language they read easily. The crew also has meetings, members and forms to keep track of.</dd></div>
+        <div><dt>Architecture</dt><dd>A React app built with Vite. Public pages hold the syllabus in Sinhala and English, and a member portal keeps crew records in Supabase.</dd></div>
+        <div><dt>Tech stack</dt><dd>React, Vite, Supabase</dd></div>
+        <div><dt>Business impact</dt><dd>Badge requirements, applications and crew records share one site.</dd></div>
+      </dl>
+      <a class="btn" href="https://www.highlandrovers.online" target="_blank" rel="noopener">Visit site<span class="sr"> for Highland Rovers (opens in a new tab)</span></a>
+    </dialog>
+    <dialog class="case" id="case-humanity" aria-labelledby="case-humanity-title">
+      <div class="case-head">
+        <div>
+          <h2 id="case-humanity-title">Humanity Lanka</h2>
+          <p>Live, 2025 to 2026</p>
+        </div>
+        <form method="dialog"><button class="icon-btn" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+      </div>
+      <dl class="case-rows">
+        <div><dt>My role</dt><dd>Developer</dd></div>
+        <div><dt>Problem</dt><dd>Someone looking for counselling needs to see quickly who can help and how to reach them. Schools and companies come to the same organisation for outbound training.</dd></div>
+        <div><dt>Architecture</dt><dd>A React app built with Vite. It has separate pages for individual counselling, youth counselling, outbound training and emergency contacts, with phone and WhatsApp links to the counselling desk.</dd></div>
+        <div><dt>Tech stack</dt><dd>React, Vite</dd></div>
+        <div><dt>Business impact</dt><dd>Each service has its own page and a direct way to ask for a session.</dd></div>
+      </dl>
+      <a class="btn" href="https://humanitylanka.com" target="_blank" rel="noopener">Visit site<span class="sr"> for Humanity Lanka (opens in a new tab)</span></a>
+    </dialog>
+    <dialog class="case" id="case-lankastudy" aria-labelledby="case-lankastudy-title">
+      <div class="case-head">
+        <div>
+          <h2 id="case-lankastudy-title">LankaStudy AI</h2>
+          <p>Sign-in offline, 2025 to 2026</p>
+        </div>
+        <form method="dialog"><button class="icon-btn" aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+      </div>
+      <dl class="case-rows">
+        <div><dt>My role</dt><dd>Developer</dd></div>
+        <div><dt>Problem</dt><dd>General AI tools are not built around how Sri Lankan students study. I wanted an assistant that answers questions in context.</dd></div>
+        <div><dt>Architecture</dt><dd>A React app deployed on Vercel, with Supabase for accounts and a language model on Groq for the answers. The interface has a Sinhala option.</dd></div>
+        <div><dt>Tech stack</dt><dd>React, Groq, Supabase</dd></div>
+        <div><dt>Business impact</dt><dd>None claimed. It is a personal project. The site opens, but sign-in is offline for now.</dd></div>
+      </dl>
+      <a class="btn" href="https://lankastudy-ai.vercel.app" target="_blank" rel="noopener">Visit site<span class="sr"> for LankaStudy AI (opens in a new tab)</span></a>
+    </dialog>
 </body>
 </html>

@@ -1,70 +1,29 @@
-# Randika Nawarathne — Portfolio
+# Randika Nawarathne: portfolio
 
-🌐 **Live Website:** [https://randikanawarathne.github.io](https://randikanawarathne.github.io)
+Live site: https://randikanawarathne.github.io
 
-Personal engineering portfolio showcasing commercial web platforms, Enterprise Resource Planning (ERP) systems, and full-stack software engineering capabilities built with **React, Vite, Node.js, Express, and PostgreSQL**.
+A static site in plain HTML, CSS and JavaScript. No build step, framework or external requests on load. GitHub Pages serves the repository as it is.
 
----
-
-## 🛠️ About & Stack
-
-- **Role:** Full-Stack Software Engineer & Systems Developer
-- **Education:** Undergraduate at Sri Lanka Institute of Information Technology (SLIIT)
-- **Primary Stack:** **PERN Stack** (PostgreSQL, Express, React, Node.js) + **Vite**
-- **Frontend:** React 18+, Vite, Modern JavaScript (ES6+), HTML5, CSS3, Responsive Design
-- **Backend:** Node.js, Express, RESTful APIs, Middleware, Invoicing Engines
-- **Database:** PostgreSQL, Relational Schema Modeling, Query Optimization, Transactional Integrity
-- **Hosting & CI/CD:** GitHub Pages, Production Cloud Hosting, DNS/SSL Management
-- **Contact Integration:** Formspree AJAX submission
-
----
-
-## 🚀 Featured Commercial Systems
-
-- **Malwaththa Motors ERP & Web Platform** (`https://malwaththamotors.com`)  
-  *Stack: React, Vite, Node.js, Express, PostgreSQL*  
-  Automates dealership vehicle inventory, client records, sales pipelines, and PDF invoicing.
-
-- **Fit Auto Parts ERP & Inventory System** (`https://fitautopart.com`)  
-  *Stack: React, Vite, Node.js, Express, PostgreSQL*  
-  Stock management, automotive spare parts cataloging, SKU categorization, and order workflows.
-
-- **Lunexflow Solutions Platform** (`https://lunexflow.com`)  
-  *Stack: React, Vite, Node.js, Express, PostgreSQL*  
-  Business workflow automation and digital software solutions presentation platform.
-
-- **Highland Rovers Scouting Website** (`https://highlandrovers.online`)  
-  *Stack: React, Vite, Node.js, Express, PostgreSQL*  
-  Community website for a Rover Scout crew, with events and scouting resources.
-
-- **Humanity Lanka Community Platform** (`https://humanitylanka.com`)  
-  *Stack: React, Vite, Node.js, Express, PostgreSQL*  
-  Digital presence for non-profit and community outreach operations.
-
----
-
-## 📂 Project Structure
+## Files
 
 ```text
-randikanawarathne.github.io/
-├── index.html       # Semantic HTML5 single-page structure
-├── style.css        # Clean custom stylesheet (dark/light themes, no slop)
-├── script.js        # Dynamic project rendering, filtering, AJAX contact handling
-├── projects.json    # Structured data source for production projects
-├── assets/          # Professional photos, company logos, CV PDF
-└── README.md        # Project documentation
+index.html    All content, including the project cards and case study dialogs
+styles.css    Theme, layout, the 3D hero and the ERP demo
+app.js        ERP demo, 3D tilt, theme, filters, email copy, contact form
+assets/       Font (Archivo, SIL Open Font License), hero layers, portrait, sharing image, CV
 ```
 
----
+## Run it locally
 
-## 📬 Contact & Links
+```sh
+python -m http.server 8000
+```
 
-- **Email:** [randikasl1234@gmail.com](mailto:randikasl1234@gmail.com)
-- **LinkedIn:** [linkedin.com/in/randikanawarathne](https://linkedin.com/in/randikanawarathne)
-- **GitHub:** [github.com/randikanawarathne](https://github.com/randikanawarathne)
+## Add a project
 
----
+1. Copy a `<li class="card">` in `index.html` and set `data-category` to one or more of `business`, `web`, `ai`.
+2. For a case study, copy a `<dialog class="case">`, give it a new `id`, and point the card button's `commandfor` at that `id`.
 
-## 📄 License
+## Contact
 
-This repository is open source and available under the [MIT License](LICENSE).
+The contact form posts to Formspree. Email: randikasl1234@gmail.com
