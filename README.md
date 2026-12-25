@@ -10,7 +10,6 @@ Personal engineering portfolio showcasing commercial web platforms, Enterprise R
 
 - **Role:** Full-Stack Software Engineer & Systems Developer
 - **Education:** Undergraduate at Sri Lanka Institute of Information Technology (SLIIT)
-- **Experience:** Former Information Technology Associate at Nexora Labs (UK, remote)
 - **Primary Stack:** **PERN Stack** (PostgreSQL, Express, React, Node.js) + **Vite**
 - **Frontend:** React 18+, Vite, Modern JavaScript (ES6+), HTML5, CSS3, Responsive Design
 - **Backend:** Node.js, Express, RESTful APIs, Middleware, Invoicing Engines
